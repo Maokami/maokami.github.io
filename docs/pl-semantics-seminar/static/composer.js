@@ -1,0 +1,144 @@
+(() => {
+  const panel = document.querySelector('.study');
+  if (!panel) return;
+  const edition = document.documentElement.lang === 'ko' ? 'ko/' : '';
+  const t = (en, ko) => edition ? ko : en;
+  const {session, revision} = panel.dataset;
+  const sections = [...panel.closest('main').querySelectorAll('h1[id], h2[id], h3[id]')].filter(h => !panel.contains(h));
+  const root = 'https://github.com/Maokami/pl-semantics-seminar';
+  const nameOf = h => h.textContent.replace(/🔗/g, '').trim();
+  const dialog = document.createElement('dialog');
+  dialog.className = 'reader-composer'; dialog.lang = document.documentElement.lang;
+  dialog.setAttribute('aria-labelledby', 'composer-title');
+  dialog.innerHTML = `<form>
+    <div class="composer-heading"><div><small></small><h2 id="composer-title"></h2></div><button type="button" class="dismiss" aria-label="${t('Close editor', '작성 창 닫기')}">×</button></div>
+    <label>${t('Section', '절')}<select name="section"></select></label>
+    <blockquote hidden></blockquote>
+    <label><span class="prompt"></span><textarea name="message" rows="5" required></textarea></label>
+    <details class="math-help"><summary>${t('Insert a formula', '수식 넣기')}</summary>
+      <div class="quote-choices"><span>${t('From this passage', '이 문단의 수식')}</span><div></div></div>
+      <span>${t('Common notation', '자주 쓰는 표기')}</span><div class="math-examples"></div>
+      <p>${t('Choose a formula and edit its letters, or type LaTeX between <code>$</code> signs. Use <code>$$</code> on separate lines for display math.', '수식을 골라 수정하거나 <code>$</code> 사이에 LaTeX를 입력하세요. 여러 줄 수식은 앞뒤 줄에 <code>$$</code>를 씁니다.')}</p>
+    </details>
+    <div class="math-preview" hidden><small>${t('Math preview', '수식 미리보기')}</small><div></div></div>
+    <p class="handoff">${t('Write in English or Korean. Sign in to GitHub to review and post publicly.', 'GitHub에서 내용을 확인한 뒤 공개 글로 게시합니다.')}</p>
+    <p class="long-draft" hidden>${t('Copy this longer draft, then paste it into the GitHub form.', '긴 글은 복사해서 GitHub 입력란에 붙여 넣으세요.')} <button type="button" class="copy">${t('Copy draft', '초안 복사')}</button></p>
+    <footer><button type="button" class="cancel">${t('Close', '닫기')}</button><button type="submit" class="primary">${t('Review on GitHub ↗', 'GitHub에서 확인')}</button></footer>
+  </form>`;
+  document.body.append(dialog);
+  const form = dialog.querySelector('form');
+  const select = form.elements.section, message = form.elements.message;
+  const quoteBox = dialog.querySelector('blockquote');
+  const help = dialog.querySelector('.math-help');
+  const choices = help.querySelector('.quote-choices');
+  const preview = dialog.querySelector('.math-preview');
+  function formulaButton(tex, label) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Insert ' + label);
+    button.title = label;
+    studyMath.typeset(button, tex);
+    button.onclick = () => {
+      message.setRangeText('$' + tex + '$', message.selectionStart, message.selectionEnd, 'end');
+      message.focus();
+      update();
+    };
+    return button;
+  }
+  for (const [label, tex] of [
+    ['evaluation judgment', String.raw`\sigma \vdash e \Downarrow v`],
+    ['one transition', String.raw`\langle c,\sigma\rangle \to \langle c',\sigma'\rangle`],
+    ['state update', String.raw`\sigma[x \mapsto v]`],
+    ['typing judgment', String.raw`\Gamma \vdash t : T`],
+    ['lambda abstraction', String.raw`\lambda x.\,t`],
+  ]) help.querySelector('.math-examples').append(formulaButton(tex, label));
+  function showQuote() {
+    const formulas = studyMath.render(quoteBox, quoted);
+    quoteBox.hidden = !quoted;
+    choices.hidden = !formulas.length;
+    choices.querySelector('div').replaceChildren(...formulas.map(tex => formulaButton(tex, tex)));
+  }
+  for (const h of sections) select.add(new Option(nameOf(h), h.id));
+  const publicChapter = new URL("https://maokami.github.io/pl-semantics-seminar/" + edition + "chapter-" + session + "/");
+  let copiedBody;
+  let mode, quoted, passage, focusOrigin, draftScope;
+  const draftKey = () => 'pl-composer:' + edition + session + ':' + mode + ':' + draftScope;
+  function storeDraft() {
+    try { sessionStorage.setItem(draftKey(), JSON.stringify({text:message.value, section:select.value, quote:quoted, passage})); } catch {}
+  }
+  function open(modeName, selection) {
+    focusOrigin = document.activeElement;
+    mode = modeName;
+    draftScope = selection?.passage || 'chapter';
+    let draft = {};
+    try {
+      draft = JSON.parse(sessionStorage.getItem(draftKey()));
+      if (!draft) {
+        const legacy = JSON.parse(sessionStorage.getItem('pl-composer:' + edition + session + ':' + mode));
+        draft = legacy && (legacy.passage || 'chapter') === draftScope ? legacy : {};
+      }
+    } catch { draft = {}; }
+    select.value = selection?.id || draft.section || sections[0].id;
+    if (select.selectedIndex < 0) select.selectedIndex = 0;
+    quoted = selection?.quote || (draft.section === select.value && draft.quote) || '';
+    passage = selection ? selection.passage : draft.section === select.value && draft.passage;
+    message.value = draft.text || '';
+    help.open = false;
+    showQuote();
+    quoteBox.scrollTop = 0;
+    const question = mode === 'question';
+    dialog.querySelector('.primary').textContent = question ? t('Continue to GitHub Q&A ↗', 'GitHub Q&A에서 확인') : t('Continue to GitHub Issue ↗', 'GitHub 이슈에서 확인');
+    dialog.querySelector('small').textContent = nameOf(sections[0]);
+    dialog.querySelector('h2').textContent = question ? t('Ask a question', '질문하기') : t('Suggest a correction', '정정 제안');
+    dialog.querySelector('.prompt').textContent = question ? t('What would you like to ask?', '무엇이 궁금한가요?') : t('What would you change?', '어디를 고치면 좋을까요?');
+    message.placeholder = question ? t('Which step is unclear?', '어느 단계에서 막혔나요?') : t('Describe the change and why it would help.', '바꾸려는 내용과 이유를 적어 주세요.');
+    dialog.showModal(); message.focus();
+    update();
+  }
+  function payload() {
+    const sectionURL = new URL(publicChapter); sectionURL.hash = passage || select.value;
+    const titleLine = message.value.trim().split(/\n/)[0];
+    const body = [message.value.trim(), quoted && '> ' + quoted.replaceAll('\n', '\n> '),
+      sectionURL.href, 'Session: ' + session, 'Revision: ' + revision].filter(Boolean).join('\n\n');
+    const target = new URL(root + (mode === 'question' ? '/discussions/new' : '/issues/new'));
+    target.searchParams.set(mode === 'question' ? 'category' : 'template', mode === 'question' ? 'q-a' : 'correction.md');
+    target.searchParams.set('title', '[Session ' + session + '] ' + Array.from(titleLine).slice(0, 72).join(''));
+    target.searchParams.set('body', body);
+    return {target, body};
+  }
+  function update() {
+    const formulas = studyMath.render(preview.lastElementChild, message.value);
+    preview.hidden = !formulas.length;
+    const {target, body} = payload();
+    const needsCopy = target.href.length >= 7000;
+    dialog.querySelector('.long-draft').hidden = !needsCopy;
+    dialog.querySelector('.copy').textContent = copiedBody === body ? t('Copied', '복사됨') : t('Copy draft', '초안 복사');
+    dialog.querySelector('.primary').disabled = !message.value.trim() || (needsCopy && copiedBody !== body);
+    storeDraft();
+  }
+  message.addEventListener('input', update);
+  select.onchange = () => { quoted = ''; passage = ''; showQuote(); update(); };
+  dialog.querySelector('.copy').onclick = async () => {
+    const {body} = payload();
+    try { await navigator.clipboard.writeText(body); }
+    catch { if (window.prompt(t('Copy the full draft, then choose OK.', '초안을 복사한 뒤 확인을 누르세요.'), body) === null) return; }
+    copiedBody = body;
+    update();
+  };
+  form.onsubmit = e => {
+    e.preventDefault();
+    if (dialog.querySelector('.primary').disabled) return;
+    const {target} = payload();
+    if (target.href.length >= 7000) target.searchParams.delete('body');
+    window.open(target.href, '_blank', 'noopener,noreferrer');
+  };
+  for (const b of dialog.querySelectorAll('.cancel,.dismiss')) b.onclick = () => dialog.close();
+  dialog.addEventListener('close', () => { focusOrigin?.focus?.(); });
+  panel.addEventListener('click', event => {
+    const el = event.target.closest('[data-compose]');
+    if (!el) return;
+    event.preventDefault();
+    open(el.dataset.compose);
+  });
+  panel.addEventListener('compose', e => open(e.detail.mode, e.detail.selected));
+})();

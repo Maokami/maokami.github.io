@@ -1,0 +1,136 @@
+{"95": "<code>Var Γ✝ t</code>",
+ "94":
+ "<code class=\"docstring\">Assuming `x` is a variable in the local context with an inductive type,\n`cases x` splits the main goal, producing one goal for each constructor of the\ninductive type, in which the target is replaced by a general instance of that constructor.\nIf the type of an element in the local context depends on `x`,\nthat element is reverted and reintroduced afterward,\nso that the case split affects that hypothesis as well.\n`cases` detects unreachable cases and closes them automatically.\n\nFor example, given `n : Nat` and a goal with a hypothesis `h : P n` and target `Q n`,\n`cases n` produces one goal with hypothesis `h : P 0` and target `Q 0`,\nand one goal with hypothesis `h : P (Nat.succ a)` and target `Q (Nat.succ a)`.\nHere the name `a` is chosen automatically and is not accessible.\nYou can use `with` to provide the variables names for each constructor.\n- `cases e`, where `e` is an expression instead of a variable, generalizes `e` in the goal,\n  and then cases on the resulting variable.\n- Given `as : List α`, `cases as with | nil =&gt; tac₁ | cons a as' =&gt; tac₂`,\n  uses tactic `tac₁` for the `nil` case, and `tac₂` for the `cons` case,\n  and `a` and `as'` are used as names for the new variables introduced.\n- `cases h : e`, where `e` is a variable or an expression,\n  performs cases on `e` as above, but also adds a hypothesis `h : e = ...` to each goal,\n  where `...` is the constructor instance for that particular case.\n</code>",
+ "93": "<code>Var (a✝ :: Γ✝) t</code>",
+ "92": "<code>Val T a✝¹</code>",
+ "91":
+ "<code class=\"docstring\">`apply e` tries to match the current goal against the conclusion of `e`'s type.\nIf it succeeds, then the tactic returns as many subgoals as the number of premises that\nhave not been fixed by type inference or type class resolution.\nNon-dependent premises are added before dependent ones.\n\nThe `apply` tactic uses higher-order pattern matching, type class resolution,\nand first-order unification with dependent types.\n</code>",
+ "90": "<code>Rel R a✝ x y</code>",
+ "9":
+ "<code class=\"docstring\">A type universe. `Type ≡ Type 0`, `Type u ≡ Sort (u + 1)`. </code>",
+ "89": "<code>Val T a✝</code>",
+ "88":
+ "<code class=\"docstring\">Introduces one or more hypotheses, optionally naming and/or pattern-matching them.\nFor each hypothesis to be introduced, the remaining main goal's target type must\nbe a `let` or function type.\n\n* `intro` by itself introduces one anonymous hypothesis, which can be accessed\n  by e.g. `assumption`. It is equivalent to `intro _`.\n* `intro x y` introduces two hypotheses and names them. Individual hypotheses\n  can be anonymized via `_`, given a type ascription, or matched against a pattern:\n  ```lean\n  -- ... ⊢ α × β → ...\n  intro (a, b)\n  -- ..., a : α, b : β ⊢ ...\n  ```\n* `intro rfl` is short for `intro h; subst h`, if `h` is an equality where the left-hand or right-hand side\n  is a variable.\n* Alternatively, `intro` can be combined with pattern matching much like `fun`:\n  ```lean\n  intro\n  | n + 1, 0 =&gt; tac\n  | ...\n  ```\n</code>",
+ "87": "<code>Env T (a✝ :: Γ✝)</code>",
+ "86": "<code>Env S (a✝ :: Γ✝)</code>",
+ "85":
+ "<code>List.cons.{u} {α : Type u} (head : α) (tail : List α) : List α</code><span class=\"sep\"></span><code class=\"docstring\">The list whose first element is `head`, where `tail` is the rest of the list.\nUsually written `head :: tail`.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `::` in identifiers is `cons`.\n\n * The recommended spelling of `[a]` in identifiers is `singleton`.</code>",
+ "84":
+ "<code>∀ (ρ : Env S (a✝ :: Γ✝)) (η : Env T (a✝ :: Γ✝)),\n  (EnvRel R (fun {a} =&gt; ρ) fun {a} =&gt; η) → Rel R b✝ (denote body fun {a} =&gt; ρ) (denote body fun {a} =&gt; η)</code>",
+ "83": "<code>Term (a✝ :: Γ✝) b✝</code>",
+ "82":
+ "<code>∀ (ρ : Env S Γ✝) (η : Env T Γ✝),\n  (EnvRel R (fun {a} =&gt; ρ) fun {a} =&gt; η) → Rel R a✝ (denote u fun {a} =&gt; ρ) (denote u fun {a} =&gt; η)</code>",
+ "81":
+ "<code>∀ (ρ : Env S Γ✝) (η : Env T Γ✝),\n  (EnvRel R (fun {a} =&gt; ρ) fun {a} =&gt; η) → Rel R (a✝.arr b✝) (denote f fun {a} =&gt; ρ) (denote f fun {a} =&gt; η)</code>",
+ "80": "<code>Term Γ✝ a✝</code>",
+ "8": "<code>Type</code>",
+ "79": "<code>Term Γ✝ (a✝.arr b✝)</code>",
+ "78": "<code>Env T Γ✝</code>",
+ "77": "<code>Env S Γ✝</code>",
+ "76": "<code>Var Γ✝ a✝</code>",
+ "75": "<code>EnvRel R (fun {a} =&gt; ρ) fun {a} =&gt; η</code>",
+ "74": "<code>Term Γ a</code>",
+ "73":
+ "<code>TypedCounter.fundamental {S T : Type} {Γ : List Ty} {a : Ty} (R : S → T → Prop) (e : Term Γ a) (ρ : Env S Γ)\n  (η : Env T Γ) (h : EnvRel R (fun {a} =&gt; ρ) fun {a} =&gt; η) : Rel R a (denote e fun {a} =&gt; ρ) (denote e fun {a} =&gt; η)</code>",
+ "72": "<code>Env T Γ</code>",
+ "71":
+ "<code>TypedCounter.EnvRel {S T : Type} {Γ : List Ty} (R : S → T → Prop) (ρ : Env S Γ) (η : Env T Γ) : Prop</code>",
+ "70": "<code>Term Γ a✝</code>",
+ "7":
+ "<code>CounterClients.observe {S : Type} (step : S → S) (readout : S → Nat) : Client → S → Nat</code>",
+ "69": "<code>Term Γ (a✝.arr a)</code>",
+ "68": "<code>Val S a✝¹</code>",
+ "67": "<code>Val S a✝</code>",
+ "66": "<code>Term (a✝ :: Γ) b✝</code>",
+ "65": "<code>Var Γ a</code>",
+ "64":
+ "<code>TypedCounter.denote {Γ : List Ty} {a : Ty} {S : Type} : Term Γ a → Env S Γ → Val S a</code>",
+ "63": "<code>Var Γ x✝</code>",
+ "62": "<code>Env S Γ</code>",
+ "61":
+ "<code>TypedCounter.extend {S : Type} {Γ : List Ty} {a : Ty} (ρ : Env S Γ) (x : Val S a) : Env S (a :: Γ)</code>",
+ "60": "<code>TypedCounter.Env (S : Type) (Γ : List Ty) : Type</code>",
+ "6":
+ "<code>CounterClients.Client.branchZero (yes no : Client) : Client</code>",
+ "59":
+ "<code>TypedCounter.Term.app {Γ : List Ty} {a b : Ty} : Term Γ (a.arr b) → Term Γ a → Term Γ b</code>",
+ "58":
+ "<code>TypedCounter.Term.lam {a : Ty} {Γ : List Ty} {b : Ty} : Term (a :: Γ) b → Term Γ (a.arr b)</code>",
+ "57":
+ "<code>TypedCounter.Term.var {Γ : List Ty} {a : Ty} : Var Γ a → Term Γ a</code>",
+ "56": "<code>TypedCounter.Term : List Ty → Ty → Type</code>",
+ "55":
+ "<code>TypedCounter.Var.there {Γ : List Ty} {a b : Ty} : Var Γ a → Var (b :: Γ) a</code>",
+ "54": "<code>List Ty</code>",
+ "53":
+ "<code>TypedCounter.Var.here {a : Ty} {Γ : List Ty} : Var (a :: Γ) a</code>",
+ "52":
+ "<code>List.{u} (α : Type u) : Type u</code><span class=\"sep\"></span><code class=\"docstring\">Linked lists: ordered lists, in which each element has a reference to the next element.\n\nMost operations on linked lists take time proportional to the length of the list, because each\nelement must be traversed to find the next element.\n\n`List α` is isomorphic to `Array α`, but they are useful for different things:\n* `List α` is easier for reasoning, and `Array α` is modeled as a wrapper around `List α`.\n* `List α` works well as a persistent data structure, when many copies of the tail are shared. When\n  the value is not shared, `Array α` will have better performance because it can do destructive\n  updates.\n</code>",
+ "51": "<code>TypedCounter.Var : List Ty → Ty → Type</code>",
+ "50": "<code>Val T a</code>",
+ "5": "<code>Client</code>",
+ "49": "<code>Val S a</code>",
+ "48": "<code>Val T (a.arr b)</code>",
+ "47": "<code>Val S (a.arr b)</code>",
+ "46":
+ "<code>TypedCounter.Rel {S T : Type} (R : S → T → Prop) (a : Ty) : Val S a → Val T a → Prop</code>",
+ "45": "<code>TypedCounter.Val (S : Type) : Ty → Type</code>",
+ "44": "<code>Ty</code>",
+ "43": "<code>TypedCounter.Ty.arr (a b : Ty) : Ty</code>",
+ "42": "<code>TypedCounter.Ty.nat : Ty</code>",
+ "41": "<code>TypedCounter.Ty.rep : Ty</code>",
+ "40": "<code>TypedCounter.Ty : Type</code>",
+ "4": "<code>CounterClients.Client.next (rest : Client) : Client</code>",
+ "39":
+ "<code class=\"docstring\">`end` closes a `section` or `namespace` scope. If the scope is named `&lt;id&gt;`, it has to be closed\nwith `end &lt;id&gt;`. The `end` command is optional at the end of a file.\n</code>",
+ "38":
+ "<code>Not (a : Prop) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`Not p`, or `¬p`, is the negation of `p`. It is defined to be `p → False`,\nso if your goal is `¬p` you can use `intro h` to turn the goal into\n`h : p ⊢ False`, and if you have `hn : ¬p` and `h : p` then `hn h : False`\nand `(hn h).elim` will prove anything.\nFor more information: [Propositional Logic](https://lean-lang.org/theorem_proving_in_lean4/propositions_and_proofs.html#propositional-logic)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `¬` in identifiers is `not`.</code>",
+ "37": "<code>¬tr t = 0</code>",
+ "36": "<code>tr t = 0</code>",
+ "35":
+ "<code class=\"docstring\">The `split` tactic is useful for breaking nested if-then-else and `match` expressions into separate cases.\nFor a `match` expression with `n` cases, the `split` tactic generates at most `n` subgoals.\n\nFor example, given `n : Nat`, and a target `if n = 0 then Q else R`, `split` will generate\none goal with hypothesis `n = 0` and target `Q`, and a second goal with hypothesis\n`¬n = 0` and target `R`.  Note that the introduced hypothesis is unnamed, and is commonly\nrenamed using the `case` or `next` tactics.\n\n- `split` will split the goal (target).\n- `split at h` will split the hypothesis `h`.\n</code>",
+ "34":
+ "<code>ite.{u} {α : Sort u} (c : Prop) [h : Decidable c] (t e : α) : α</code><span class=\"sep\"></span><code class=\"docstring\">`if c then t else e` is notation for `ite c t e`, \"if-then-else\", which decides to\nreturn `t` or `e` depending on whether `c` is true or false. The explicit argument\n`c : Prop` does not have any actual computational content, but there is an additional\n`[Decidable c]` argument synthesized by typeclass inference which actually\ndetermines how to evaluate `c` to true or false. Write `if h : c then t else e`\ninstead for a \"dependent if-then-else\" `dite`, which allows `t`/`e` to use the fact\nthat `c` is true/false.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `if c then t else e` in identifiers is `ite` (use `left` for `t` and `right` for `e`).</code>",
+ "33":
+ "<code class=\"docstring\">The `simp` tactic uses lemmas and hypotheses to simplify the main goal target or\nnon-dependent hypotheses. It has many variants:\n- `simp` simplifies the main goal target using lemmas tagged with the attribute `[simp]`.\n- `simp [h₁, h₂, ..., hₙ]` simplifies the main goal target using the lemmas tagged\n  with the attribute `[simp]` and the given `hᵢ`'s, where the `hᵢ`'s are expressions.-\n- If an `hᵢ` is a defined constant `f`, then `f` is unfolded. If `f` has equational lemmas associated\n  with it (and is not a projection or a `reducible` definition), these are used to rewrite with `f`.\n- `simp [*]` simplifies the main goal target using the lemmas tagged with the\n  attribute `[simp]` and all hypotheses.\n- `simp only [h₁, h₂, ..., hₙ]` is like `simp [h₁, h₂, ..., hₙ]` but does not use `[simp]` lemmas.\n- `simp [-id₁, ..., -idₙ]` simplifies the main goal target using the lemmas tagged\n  with the attribute `[simp]`, but removes the ones named `idᵢ`.\n- `simp at h₁ h₂ ... hₙ` simplifies the hypotheses `h₁ : T₁` ... `hₙ : Tₙ`. If\n  the target or another hypothesis depends on `hᵢ`, a new simplified hypothesis\n  `hᵢ` is introduced, but the old one remains in the local context.\n- `simp at *` simplifies all the hypotheses and the target.\n- `simp [*] at *` simplifies target and all (propositional) hypotheses using the\n  other hypotheses.\n</code>",
+ "32":
+ "<code>∀ (s : S) (t : T), R s t → observe ss sr no s = observe ts tr no t</code>",
+ "31":
+ "<code>∀ (s : S) (t : T), R s t → observe ss sr yes s = observe ts tr yes t</code>",
+ "30":
+ "<code>∀ (s : S) (t : T), R s t → observe ss sr k s = observe ts tr k t</code>",
+ "3": "<code>CounterClients.Client.read : Client</code>",
+ "29":
+ "<code class=\"docstring\">`exact e` closes the main goal if its target type matches that of `e`.\n</code>",
+ "28":
+ "<code class=\"docstring\">After `with`, there is an optional tactic that runs on all branches, and\nthen a list of alternatives.\n</code>",
+ "27":
+ "<code class=\"docstring\">Assuming `x` is a variable in the local context with an inductive type,\n`induction x` applies induction on `x` to the main goal,\nproducing one goal for each constructor of the inductive type,\nin which the target is replaced by a general instance of that constructor\nand an inductive hypothesis is added for each recursive argument to the constructor.\nIf the type of an element in the local context depends on `x`,\nthat element is reverted and reintroduced afterward,\nso that the inductive hypothesis incorporates that hypothesis as well.\n\nFor example, given `n : Nat` and a goal with a hypothesis `h : P n` and target `Q n`,\n`induction n` produces one goal with hypothesis `h : P 0` and target `Q 0`,\nand one goal with hypotheses `h : P (Nat.succ a)` and `ih₁ : P a → Q a` and target `Q (Nat.succ a)`.\nHere the names `a` and `ih₁` are chosen automatically and are not accessible.\nYou can use `with` to provide the variables names for each constructor.\n- `induction e`, where `e` is an expression instead of a variable,\n  generalizes `e` in the goal, and then performs induction on the resulting variable.\n- `induction e using r` allows the user to specify the principle of induction that should be used.\n  Here `r` should be a term whose result type must be of the form `C t`,\n  where `C` is a bound variable and `t` is a (possibly empty) sequence of bound variables\n- `induction e generalizing z₁ ... zₙ`, where `z₁ ... zₙ` are variables in the local context,\n  generalizes over `z₁ ... zₙ` before applying the induction but then introduces them in each goal.\n  In other words, the net effect is that each inductive hypothesis is generalized.\n- Given `x : Nat`, `induction x with | zero =&gt; tac₁ | succ x' ih =&gt; tac₂`\n  uses tactic `tac₁` for the `zero` case, and `tac₂` for the `succ` case.\n</code>",
+ "26":
+ "<code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The equality relation. It has one introduction rule, `Eq.refl`.\nWe use `a = b` as notation for `Eq a b`.\nA fundamental property of equality is that it is an equivalence relation.\n```\nvariable (α : Type) (a b c d : α)\nvariable (hab : a = b) (hcb : c = b) (hcd : c = d)\n\nexample : a = d :=\n  Eq.trans (Eq.trans hab (Eq.symm hcb)) hcd\n```\nEquality is much more than an equivalence relation, however. It has the important property that every assertion\nrespects the equivalence, in the sense that we can substitute equal expressions without changing the truth value.\nThat is, given `h1 : a = b` and `h2 : p a`, we can construct a proof for `p b` using substitution: `Eq.subst h1 h2`.\nExample:\n```\nexample (α : Type) (a b : α) (p : α → Prop)\n        (h1 : a = b) (h2 : p a) : p b :=\n  Eq.subst h1 h2\n\nexample (α : Type) (a b : α) (p : α → Prop)\n    (h1 : a = b) (h2 : p a) : p b :=\n  h1 ▸ h2\n```\nThe triangle in the second presentation is a macro built on top of `Eq.subst` and `Eq.symm`, and you can enter it by typing `\\t`.\nFor more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `=` in identifiers is `eq`.</code>",
+ "25":
+ "<code class=\"docstring\">`by tac` constructs a term of the expected type by running the tactic(s) `tac`. </code>",
+ "24": "<code>R s t</code>",
+ "23": "<code>∀ (s : S) (t : T), R s t → sr s = tr t</code>",
+ "22": "<code>T</code>",
+ "21": "<code>∀ (s : S) (t : T), R s t → R (ss s) (ts t)</code>",
+ "20":
+ "<code class=\"docstring\">The universe of propositions. `Prop ≡ Sort 0`.\n\nEvery proposition is propositionally equal to either `True` or `False`. </code>",
+ "2": "<code>CounterClients.Client : Type</code>",
+ "19": "<code>S → T → Prop</code>",
+ "18": "<code>T → Nat</code>",
+ "17": "<code>T → T</code>",
+ "16":
+ "<code>CounterClients.simulation {S T : Type} (ss : S → S) (ts : T → T) (sr : S → Nat) (tr : T → Nat) (R : S → T → Prop)\n  (stepEq : ∀ (s : S) (t : T), R s t → R (ss s) (ts t)) (readEq : ∀ (s : S) (t : T), R s t → sr s = tr t) (k : Client)\n  (s : S) (t : T) (h : R s t) : observe ss sr k s = observe ts tr k t</code>",
+ "15": "<code>Nat</code>",
+ "14":
+ "<code class=\"docstring\">`if c then t else e` is notation for `ite c t e`, \"if-then-else\", which decides to\nreturn `t` or `e` depending on whether `c` is true or false. The explicit argument\n`c : Prop` does not have any actual computational content, but there is an additional\n`[Decidable c]` argument synthesized by typeclass inference which actually\ndetermines how to evaluate `c` to true or false. Write `if h : c then t else e`\ninstead for a \"dependent if-then-else\" `dite`, which allows `t`/`e` to use the fact\nthat `c` is true/false.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `if c then t else e` in identifiers is `ite` (use `left` for `t` and `right` for `e`).</code>",
+ "13": "<code>S</code>",
+ "12":
+ "<code>Nat : Type</code><span class=\"sep\"></span><code class=\"docstring\">The natural numbers, starting at zero.\n\nThis type is special-cased by both the kernel and the compiler, and overridden with an efficient\nimplementation. Both use a fast arbitrary-precision arithmetic library (usually\n[GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.\n</code>",
+ "11": "<code>S → Nat</code>",
+ "10": "<code>S → S</code>",
+ "1":
+ "<code class=\"docstring\">In Lean, every concrete type other than the universes\nand every type constructor other than dependent arrows\nis an instance of a general family of type constructions known as inductive types.\nIt is remarkable that it is possible to construct a substantial edifice of mathematics\nbased on nothing more than the type universes, dependent arrow types, and inductive types;\neverything else follows from those.\nIntuitively, an inductive type is built up from a specified list of constructors.\nFor example, `List α` is the list of elements of type `α`, and is defined as follows:\n```\ninductive List (α : Type u) where\n| nil\n| cons (head : α) (tail : List α)\n```\nA list of elements of type `α` is either the empty list, `nil`,\nor an element `head : α` followed by a list `tail : List α`.\nSee [Inductive types](https://lean-lang.org/theorem_proving_in_lean4/inductive_types.html)\nfor more information.\n</code>",
+ "0":
+ "<code class=\"docstring\">`namespace &lt;id&gt;` opens a section with label `&lt;id&gt;` that influences naming and name resolution inside\nthe section:\n* Declarations names are prefixed: `def seventeen : ℕ := 17` inside a namespace `Nat` is given the\n  full name `Nat.seventeen`.\n* Names introduced by `export` declarations are also prefixed by the identifier.\n* All names starting with `&lt;id&gt;.` become available in the namespace without the prefix. These names\n  are preferred over names introduced by outer namespaces or `open`.\n* Within a namespace, declarations can be `protected`, which excludes them from the effects of\n  opening the namespace.\n\nAs with `section`, namespaces can be nested and the scope of a namespace is terminated by a\ncorresponding `end &lt;id&gt;` or the end of the file.\n\n`namespace` also acts like `section` in delimiting the scope of `variable`, `open`, and other scoped commands.\n</code>"}
