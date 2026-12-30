@@ -687,7 +687,8 @@ export function initSeriesPortal(): void {
       state.lang,
     );
     const totalMatches = matchedAll.length;
-    currentMatchedEntries = matchedAll.slice(0, tokens.length === 0 ? 28 : 45);
+    const sliceLimit = tokens.length === 0 && state.searchCategory === 'all' ? 28 : 50;
+    currentMatchedEntries = matchedAll.slice(0, sliceLimit);
 
     if (state.activeResultIndex >= currentMatchedEntries.length) {
       state.activeResultIndex = 0;
@@ -759,16 +760,24 @@ export function initSeriesPortal(): void {
     });
   }
 
-  function openPalette(initialQuery?: string, category?: SearchCategory): void {
+  interface OpenPaletteOptions {
+    readonly presetQuery?: string;
+    readonly presetCategory?: SearchCategory;
+  }
+
+  function openPalette(options?: OpenPaletteOptions): void {
     if (!dialog) return;
-    if (typeof initialQuery === 'string') {
-      state.searchQuery = initialQuery;
+    const hasPreset =
+      options !== undefined &&
+      (options.presetQuery !== undefined || options.presetCategory !== undefined);
+    if (hasPreset) {
+      const nextQuery = options.presetQuery ?? '';
+      const nextCategory = options.presetCategory ?? 'all';
+      state.searchQuery = nextQuery;
       if (paletteInput) {
-        paletteInput.value = initialQuery;
+        paletteInput.value = nextQuery;
       }
-    }
-    if (category) {
-      state.searchCategory = category;
+      state.searchCategory = nextCategory;
       syncPaletteCategoryTabs();
     }
     state.activeResultIndex = 0;
@@ -806,9 +815,16 @@ export function initSeriesPortal(): void {
 
   document.querySelectorAll<HTMLElement>('[data-open-palette]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      const presetQuery = trigger.getAttribute('data-preset-query') ?? undefined;
-      const presetCat = trigger.getAttribute('data-preset-cat') as SearchCategory | null;
-      openPalette(presetQuery, presetCat ?? undefined);
+      const rawQuery = trigger.getAttribute('data-preset-query');
+      const rawCat = trigger.getAttribute('data-preset-cat') as SearchCategory | null;
+      if (rawQuery !== null || rawCat !== null) {
+        openPalette({
+          presetQuery: rawQuery ?? undefined,
+          presetCategory: rawCat ?? undefined,
+        });
+      } else {
+        openPalette();
+      }
     });
   });
 

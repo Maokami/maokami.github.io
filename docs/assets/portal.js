@@ -1756,7 +1756,8 @@
         state.lang
       );
       const totalMatches = matchedAll.length;
-      currentMatchedEntries = matchedAll.slice(0, tokens.length === 0 ? 28 : 45);
+      const sliceLimit = tokens.length === 0 && state.searchCategory === "all" ? 28 : 50;
+      currentMatchedEntries = matchedAll.slice(0, sliceLimit);
       if (state.activeResultIndex >= currentMatchedEntries.length) {
         state.activeResultIndex = 0;
       }
@@ -1804,16 +1805,17 @@
         });
       });
     }
-    function openPalette(initialQuery, category) {
+    function openPalette(options) {
       if (!dialog) return;
-      if (typeof initialQuery === "string") {
-        state.searchQuery = initialQuery;
+      const hasPreset = options !== void 0 && (options.presetQuery !== void 0 || options.presetCategory !== void 0);
+      if (hasPreset) {
+        const nextQuery = options.presetQuery ?? "";
+        const nextCategory = options.presetCategory ?? "all";
+        state.searchQuery = nextQuery;
         if (paletteInput) {
-          paletteInput.value = initialQuery;
+          paletteInput.value = nextQuery;
         }
-      }
-      if (category) {
-        state.searchCategory = category;
+        state.searchCategory = nextCategory;
         syncPaletteCategoryTabs();
       }
       state.activeResultIndex = 0;
@@ -1847,9 +1849,16 @@
     }
     document.querySelectorAll("[data-open-palette]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
-        const presetQuery = trigger.getAttribute("data-preset-query") ?? void 0;
-        const presetCat = trigger.getAttribute("data-preset-cat");
-        openPalette(presetQuery, presetCat ?? void 0);
+        const rawQuery = trigger.getAttribute("data-preset-query");
+        const rawCat = trigger.getAttribute("data-preset-cat");
+        if (rawQuery !== null || rawCat !== null) {
+          openPalette({
+            presetQuery: rawQuery ?? void 0,
+            presetCategory: rawCat ?? void 0
+          });
+        } else {
+          openPalette();
+        }
       });
     });
     document.querySelector("#palette-close")?.addEventListener("click", () => {

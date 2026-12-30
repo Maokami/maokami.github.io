@@ -822,4 +822,187 @@ describe('OpenCourseWare 7-Book Series Hub Verification', () => {
       g['document'] = prevDocument;
     }
   });
+
+  test('resets cross-preset state between query and category shortcuts while preserving ordinary reopen state', async () => {
+    const committedPayload = validateCommittedIndex();
+    type Listener = (ev?: unknown) => void;
+
+    class ShortcutEl {
+      attrs = new Map<string, string>();
+      listeners = new Map<string, Listener[]>();
+      textContent = '';
+      value = '';
+      open = false;
+      hidden = false;
+      placeholder = '';
+      href = '';
+      style: Record<string, string> = {};
+      innerHTML = '';
+      classList = {
+        classes: new Set<string>(),
+        toggle: (cls: string, force?: boolean): boolean => {
+          const next = force !== undefined ? force : !this.classList.classes.has(cls);
+          if (next) this.classList.classes.add(cls);
+          else this.classList.classes.delete(cls);
+          return next;
+        },
+        add: (cls: string): void => {
+          this.classList.classes.add(cls);
+        },
+        remove: (cls: string): void => {
+          this.classList.classes.delete(cls);
+        },
+      };
+
+      setAttribute(k: string, v: string): void {
+        this.attrs.set(k, v);
+      }
+      getAttribute(k: string): string | null {
+        return this.attrs.get(k) ?? null;
+      }
+      removeAttribute(k: string): void {
+        this.attrs.delete(k);
+      }
+      addEventListener(type: string, fn: Listener): void {
+        const arr = this.listeners.get(type) ?? [];
+        arr.push(fn);
+        this.listeners.set(type, arr);
+      }
+      dispatch(type: string, ev: unknown = {}): void {
+        for (const fn of this.listeners.get(type) ?? []) {
+          fn(ev);
+        }
+      }
+      showModal(): void {
+        this.open = true;
+      }
+      close(): void {
+        this.open = false;
+      }
+      focus(): void {}
+      select(): void {}
+      scrollIntoView(): void {}
+      querySelector(): ShortcutEl | null {
+        return null;
+      }
+      querySelectorAll(): ShortcutEl[] {
+        return [];
+      }
+    }
+
+    const rootEl = new ShortcutEl();
+    rootEl.setAttribute('data-lang', 'en');
+    const plainOpenBtn = new ShortcutEl();
+    plainOpenBtn.setAttribute('data-open-palette', '');
+    const kleeneChip = new ShortcutEl();
+    kleeneChip.setAttribute('data-open-palette', '');
+    kleeneChip.setAttribute('data-preset-query', 'Kleene');
+    const allPdfsChip = new ShortcutEl();
+    allPdfsChip.setAttribute('data-open-palette', '');
+    allPdfsChip.setAttribute('data-preset-cat', 'pdf');
+
+    const tabAll = new ShortcutEl();
+    tabAll.setAttribute('data-palette-cat', 'all');
+    const tabPdf = new ShortcutEl();
+    tabPdf.setAttribute('data-palette-cat', 'pdf');
+
+    const dialogEl = new ShortcutEl();
+    const inputEl = new ShortcutEl();
+    const resultsEl = new ShortcutEl();
+    const metaEl = new ShortcutEl();
+
+    const g = globalThis as Record<string, unknown>;
+    const prevWindow = g['window'];
+    const prevDocument = g['document'];
+
+    try {
+      g['document'] = {
+        readyState: 'complete',
+        title: '',
+        documentElement: rootEl,
+        activeElement: null,
+        addEventListener: () => {},
+        querySelector: (sel: string): ShortcutEl | null => {
+          if (sel === '#command-palette') return dialogEl;
+          if (sel === '#palette-input') return inputEl;
+          if (sel === '#palette-results') return resultsEl;
+          if (sel === '#palette-meta') return metaEl;
+          return null;
+        },
+        querySelectorAll: (sel: string): ShortcutEl[] => {
+          if (sel === '[data-open-palette]') return [plainOpenBtn, kleeneChip, allPdfsChip];
+          if (sel === '[data-palette-cat]') return [tabAll, tabPdf];
+          return [];
+        },
+      };
+      g['window'] = {
+        localStorage: { getItem: () => null, setItem: () => {} },
+        setTimeout: (fn: () => void) => {
+          fn();
+          return 0;
+        },
+        clearTimeout: () => {},
+        addEventListener: () => {},
+        fetch: async (url: string) => {
+          if (url === 'assets/series-index.json') {
+            return { ok: true, json: async () => committedPayload };
+          }
+          return { ok: false, json: async () => ({}) };
+        },
+      };
+
+      initSeriesPortal();
+
+      // Sequence 1: "Kleene lfp" shortcut -> close -> "All 45 PDFs" shortcut must clear query and show PDFs
+      kleeneChip.dispatch('click');
+      await new Promise<void>((resolve) => {
+        void Promise.resolve().then(() => Promise.resolve().then(resolve));
+      });
+      assert.equal(inputEl.value, 'Kleene');
+      assert.equal(tabAll.getAttribute('aria-pressed'), 'true');
+      assert.match(resultsEl.innerHTML, /Kleene/);
+
+      dialogEl.close();
+      allPdfsChip.dispatch('click');
+      await new Promise<void>((resolve) => {
+        void Promise.resolve().then(() => Promise.resolve().then(resolve));
+      });
+      assert.equal(inputEl.value, '', 'Category preset shortcut must clear prior search query');
+      assert.equal(tabPdf.getAttribute('aria-pressed'), 'true');
+      const pdfCount = (resultsEl.innerHTML.match(/\brole="option"/g) ?? []).length;
+      assert.equal(pdfCount, 45, 'All 45 PDFs shortcut must render all 45 PDF volumes');
+
+      // Ordinary reopen (no preset attributes) must preserve active category ("pdf")
+      dialogEl.close();
+      plainOpenBtn.dispatch('click');
+      await new Promise<void>((resolve) => {
+        void Promise.resolve().then(() => Promise.resolve().then(resolve));
+      });
+      assert.equal(tabPdf.getAttribute('aria-pressed'), 'true', 'Ordinary reopen must preserve category');
+
+      // Sequence 2: From "All 45 PDFs" -> close -> "Kleene lfp" shortcut must reset category to "all"
+      dialogEl.close();
+      kleeneChip.dispatch('click');
+      await new Promise<void>((resolve) => {
+        void Promise.resolve().then(() => Promise.resolve().then(resolve));
+      });
+      assert.equal(inputEl.value, 'Kleene');
+      assert.equal(tabAll.getAttribute('aria-pressed'), 'true', 'Query preset must reset category to all');
+      assert.equal(tabPdf.getAttribute('aria-pressed'), 'false');
+      assert.match(resultsEl.innerHTML, /Kleene/);
+      assert.doesNotMatch(resultsEl.innerHTML, /No matches for/);
+
+      // Ordinary reopen after "Kleene" must preserve the "Kleene" query
+      dialogEl.close();
+      plainOpenBtn.dispatch('click');
+      await new Promise<void>((resolve) => {
+        void Promise.resolve().then(() => Promise.resolve().then(resolve));
+      });
+      assert.equal(inputEl.value, 'Kleene', 'Ordinary reopen must preserve query');
+      assert.match(resultsEl.innerHTML, /Kleene/);
+    } finally {
+      g['window'] = prevWindow;
+      g['document'] = prevDocument;
+    }
+  });
 });
