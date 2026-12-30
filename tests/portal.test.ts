@@ -582,4 +582,244 @@ describe('OpenCourseWare 7-Book Series Hub Verification', () => {
     await runPaletteScenario('retry-button');
     await runPaletteScenario('reopen-palette');
   });
+
+  test('guards Korean IME composition keys in command palette and enforces .pill[hidden] visibility', async () => {
+    const css = readFileSync(path.join(DOCS, 'assets', 'portal.css'), 'utf-8');
+    assert.match(
+      css,
+      /\.pill\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/,
+      'portal.css must enforce display: none !important on .pill[hidden]',
+    );
+    assert.match(
+      css,
+      /(?:^|\n)\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/,
+      'portal.css must enforce display: none !important on [hidden]',
+    );
+
+    const committedPayload = validateCommittedIndex();
+    type Listener = (ev?: unknown) => void;
+
+    class StubEl {
+      attrs = new Map<string, string>();
+      listeners = new Map<string, Listener[]>();
+      textContent = '';
+      value = '';
+      open = false;
+      hidden = false;
+      placeholder = '';
+      href = '';
+      style: Record<string, string> = {};
+      innerHTML = '';
+      stepPill: StubEl | null = null;
+      resultOptions: StubEl[] = [];
+      classList = {
+        classes: new Set<string>(),
+        toggle: (cls: string, force?: boolean): boolean => {
+          const next = force !== undefined ? force : !this.classList.classes.has(cls);
+          if (next) this.classList.classes.add(cls);
+          else this.classList.classes.delete(cls);
+          return next;
+        },
+        add: (cls: string): void => {
+          this.classList.classes.add(cls);
+        },
+        remove: (cls: string): void => {
+          this.classList.classes.delete(cls);
+        },
+      };
+
+      setAttribute(k: string, v: string): void {
+        this.attrs.set(k, v);
+      }
+      getAttribute(k: string): string | null {
+        return this.attrs.get(k) ?? null;
+      }
+      removeAttribute(k: string): void {
+        this.attrs.delete(k);
+      }
+      addEventListener(type: string, fn: Listener): void {
+        const arr = this.listeners.get(type) ?? [];
+        arr.push(fn);
+        this.listeners.set(type, arr);
+      }
+      dispatch(type: string, ev: unknown = {}): void {
+        for (const fn of this.listeners.get(type) ?? []) {
+          fn(ev);
+        }
+      }
+      showModal(): void {
+        this.open = true;
+      }
+      close(): void {
+        this.open = false;
+      }
+      focus(): void {}
+      select(): void {}
+      scrollIntoView(): void {}
+      querySelector(sel: string): StubEl | null {
+        if (sel === '[data-card-step]') return this.stepPill;
+        return null;
+      }
+      querySelectorAll(sel: string): StubEl[] {
+        if (sel === '[data-result-idx]') return this.resultOptions;
+        if (sel === '[data-book-card]') return cards;
+        return [];
+      }
+    }
+
+    const rootEl = new StubEl();
+    rootEl.setAttribute('data-lang', 'ko');
+    const openBtn = new StubEl();
+    openBtn.setAttribute('data-open-palette', '');
+    const track2Chip = new StubEl();
+    track2Chip.setAttribute('data-track-chip', 'track-2');
+    const allChip = new StubEl();
+    allChip.setAttribute('data-track-chip', 'all');
+    const dialogEl = new StubEl();
+    const inputEl = new StubEl();
+    const resultsEl = new StubEl();
+    const metaEl = new StubEl();
+    const catalogGridEl = new StubEl();
+
+    const cards: StubEl[] = SERIES_BOOKS.map((book) => {
+      const card = new StubEl();
+      card.setAttribute('data-book-card', book.id);
+      card.setAttribute('data-default-order', String(book.order));
+      const pill = new StubEl();
+      pill.hidden = true;
+      card.stepPill = pill;
+      return card;
+    });
+
+    // Populate two option stubs whenever resultsEl renders items so ArrowDown selection is observable
+    const opt0 = new StubEl();
+    const opt1 = new StubEl();
+    resultsEl.resultOptions = [opt0, opt1];
+
+    const navigatedUrls: string[] = [];
+    const g = globalThis as Record<string, unknown>;
+    const prevWindow = g['window'];
+    const prevDocument = g['document'];
+
+    try {
+      g['document'] = {
+        readyState: 'complete',
+        title: '',
+        documentElement: rootEl,
+        activeElement: inputEl,
+        addEventListener: () => {},
+        querySelector: (sel: string): StubEl | null => {
+          if (sel === '#command-palette') return dialogEl;
+          if (sel === '#palette-input') return inputEl;
+          if (sel === '#palette-results') return resultsEl;
+          if (sel === '#palette-meta') return metaEl;
+          if (sel === '#book-catalog-grid') return catalogGridEl;
+          return null;
+        },
+        querySelectorAll: (sel: string): StubEl[] => {
+          if (sel === '[data-open-palette]') return [openBtn];
+          if (sel === '[data-track-chip]') return [allChip, track2Chip];
+          return [];
+        },
+      };
+      g['window'] = {
+        localStorage: { getItem: () => null, setItem: () => {} },
+        location: {
+          assign: (url: string): void => {
+            navigatedUrls.push(url);
+          },
+        },
+        setTimeout: (fn: () => void) => {
+          fn();
+          return 0;
+        },
+        clearTimeout: () => {},
+        addEventListener: () => {},
+        fetch: async (url: string) => {
+          if (url === 'assets/series-index.json') {
+            return { ok: true, json: async () => committedPayload };
+          }
+          return { ok: false, json: async () => ({}) };
+        },
+      };
+
+      initSeriesPortal();
+
+      // Verify step pills stay hidden in default all-books view, and unhide only on active track
+      for (const card of cards) {
+        assert.equal(card.stepPill?.hidden, true, 'Step pill must be hidden in all-books view');
+      }
+      track2Chip.dispatch('click');
+      const visiblePills = cards.filter((c) => !c.hidden && c.stepPill?.hidden === false);
+      assert.equal(visiblePills.length, 4, 'Track 2 must reveal step pills on its 4 ordered cards');
+      allChip.dispatch('click');
+      for (const card of cards) {
+        assert.equal(card.stepPill?.hidden, true, 'Resetting to all-books must re-hide step pills');
+      }
+
+      // Open command palette and wait for index load
+      openBtn.dispatch('click');
+      await new Promise<void>((resolve) => {
+        void Promise.resolve().then(() => Promise.resolve().then(resolve));
+      });
+      assert.equal(dialogEl.open, true);
+
+      // Composing ArrowDown & Enter (isComposing: true or keyCode: 229) must be ignored
+      let preventedDuringIme = false;
+      inputEl.dispatch('keydown', {
+        key: 'ArrowDown',
+        isComposing: true,
+        keyCode: 229,
+        preventDefault: () => {
+          preventedDuringIme = true;
+        },
+      });
+      inputEl.dispatch('keydown', {
+        key: 'Enter',
+        isComposing: true,
+        keyCode: 13,
+        preventDefault: () => {
+          preventedDuringIme = true;
+        },
+      });
+      inputEl.dispatch('keydown', {
+        key: 'Enter',
+        isComposing: false,
+        keyCode: 229,
+        preventDefault: () => {
+          preventedDuringIme = true;
+        },
+      });
+      assert.equal(preventedDuringIme, false, 'IME composition keys must not be preventDefaulted');
+      assert.equal(dialogEl.open, true, 'IME Enter must not close the command palette');
+      assert.equal(navigatedUrls.length, 0, 'IME Enter must not navigate away');
+
+      // Non-composing ArrowDown + Enter must move selection to index 1 and navigate
+      let preventedAfterIme = 0;
+      inputEl.dispatch('keydown', {
+        key: 'ArrowDown',
+        isComposing: false,
+        keyCode: 40,
+        preventDefault: () => {
+          preventedAfterIme += 1;
+        },
+      });
+      assert.equal(opt1.getAttribute('aria-selected'), 'true', 'ArrowDown after IME must select second option');
+
+      inputEl.dispatch('keydown', {
+        key: 'Enter',
+        isComposing: false,
+        keyCode: 13,
+        preventDefault: () => {
+          preventedAfterIme += 1;
+        },
+      });
+      assert.equal(preventedAfterIme, 2);
+      assert.equal(dialogEl.open, false, 'Non-composing Enter must close the command palette');
+      assert.equal(navigatedUrls.length, 1, 'Non-composing Enter must navigate to chosen result');
+    } finally {
+      g['window'] = prevWindow;
+      g['document'] = prevDocument;
+    }
+  });
 });

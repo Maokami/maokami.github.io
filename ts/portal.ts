@@ -845,7 +845,14 @@ export function initSeriesPortal(): void {
     renderPaletteResults();
   });
 
+  function isImeComposing(ev: KeyboardEvent): boolean {
+    return ev.isComposing || ev.keyCode === 229;
+  }
+
   paletteInput?.addEventListener('keydown', (ev: KeyboardEvent) => {
+    if (isImeComposing(ev)) {
+      return;
+    }
     if (ev.key === 'ArrowDown') {
       ev.preventDefault();
       if (currentMatchedEntries.length > 0) {
@@ -872,6 +879,9 @@ export function initSeriesPortal(): void {
   });
 
   window.addEventListener('keydown', (ev: KeyboardEvent) => {
+    if (isImeComposing(ev)) {
+      return;
+    }
     const isCmdK = (ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k';
     if (isCmdK) {
       ev.preventDefault();

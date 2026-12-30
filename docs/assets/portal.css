@@ -185,7 +185,11 @@ html[data-textbook-dark] {
   --svg-edge-active: #8CE0C5;
 }
 
-/* Instant zero-reflow bilingual toggle */
+/* Instant zero-reflow bilingual toggle & author-display-safe [hidden] enforcement */
+[hidden] {
+  display: none !important;
+}
+
 html[data-lang="ko"] [data-en] {
   display: none !important;
 }
@@ -916,6 +920,10 @@ kbd {
   font-size: 0.74rem;
   font-weight: 650;
   line-height: 1.35;
+}
+
+.pill[hidden] {
+  display: none !important;
 }
 
 .pill--step {

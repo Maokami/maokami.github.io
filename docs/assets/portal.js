@@ -1881,7 +1881,13 @@
       }
       renderPaletteResults();
     });
+    function isImeComposing(ev) {
+      return ev.isComposing || ev.keyCode === 229;
+    }
     paletteInput?.addEventListener("keydown", (ev) => {
+      if (isImeComposing(ev)) {
+        return;
+      }
       if (ev.key === "ArrowDown") {
         ev.preventDefault();
         if (currentMatchedEntries.length > 0) {
@@ -1905,6 +1911,9 @@
       }
     });
     window.addEventListener("keydown", (ev) => {
+      if (isImeComposing(ev)) {
+        return;
+      }
       const isCmdK = (ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k";
       if (isCmdK) {
         ev.preventDefault();
