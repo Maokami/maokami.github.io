@@ -1,0 +1,1908 @@
+<!doctype html>
+<html lang="ko" data-lang="ko" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>프로그래밍 언어 · 형식 검증 · 컴파일러 오픈코스웨어 시리즈 (7권 통합 허브)</title>
+  <meta name="description" content="프로그래밍 언어 의미론, 범주론·도메인 이론, Lean 4 의존 타입 및 컴파일러 검증, VLIW·가속기 컴파일러 아키텍처를 아우르는 7권 오픈코스웨어 통합 허브 (155개 장·절, Lean 4 형식화, 45권 A4 PDF).">
+  <link rel="canonical" href="https://maokami.github.io/">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var savedTheme = localStorage.getItem('ocw-series:theme');
+        var mode = (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') ? savedTheme : 'system';
+        root.setAttribute('data-theme-mode', mode);
+        var sysDark = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (mode === 'dark' || (mode === 'system' && sysDark)) {
+          root.setAttribute('data-textbook-dark', '');
+        }
+        var savedLang = localStorage.getItem('ocw-series:lang');
+        var lang = (savedLang === 'en' || savedLang === 'ko') ? savedLang : 'ko';
+        root.setAttribute('lang', lang);
+        root.setAttribute('data-lang', lang);
+      } catch (_e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/portal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content"><span data-ko>본문으로 건너뛰기</span><span data-en>Skip to main content</span></a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">λ⊢</span>
+        <a class="brand-link" href="#top">
+          <span data-ko>PL · Lean 4 · 컴파일러 오픈코스웨어</span><span data-en>PL · Lean 4 · Compiler OpenCourseWare</span>
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary sections">
+        <a href="#curriculum-map"><span data-ko>커리큘럼 맵</span><span data-en>Curriculum Map</span></a>
+        <a href="#catalog"><span data-ko>7권 교재 카탈로그</span><span data-en>7 Textbooks</span></a>
+        <a href="#pdf-bookshelf"><span data-ko>A4 PDF 서가 (45)</span><span data-en>PDF Bookshelf (45)</span></a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="cmd-trigger-btn"
+          data-open-palette
+          aria-label="Open unified series search (Command+K)"
+        >
+          <span>⌕ <span data-ko>통합 검색</span><span data-en>Search</span></span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <div class="segmented-control" role="group" aria-label="Language toggle">
+          <button type="button" class="is-active" data-set-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <div class="segmented-control" role="group" aria-label="Color theme">
+          <button type="button" class="is-active" data-set-theme="system" aria-pressed="true"><span data-ko>자동</span><span data-en>Auto</span></button>
+          <button type="button" data-set-theme="light" aria-pressed="false"><span data-ko>밝게</span><span data-en>Light</span></button>
+          <button type="button" data-set-theme="dark" aria-pressed="false"><span data-ko>어둡게</span><span data-en>Dark</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="portal-main">
+    <!-- Hero Manifesto & Unified Search Launcher -->
+    <section id="top" class="hero-section">
+      <p class="hero-eyebrow">
+        <span>OpenCourseWare Series Hub</span>
+        <span>·</span>
+        <span><span data-ko>CC BY 4.0 &amp; Apache-2.0 공개 교재 시리즈</span><span data-en>Open-Access Textbooks &amp; Mechanized Proofs</span></span>
+      </p>
+
+      <h1 class="hero-title">
+        <span data-ko>프로그래밍 언어 의미론에서 Lean 4 커널과 가속기 컴파일러까지</span><span data-en>From Programming Language Semantics to Lean 4 Kernels &amp; Accelerator Compilers</span>
+      </h1>
+
+      <p class="hero-lead">
+        <span data-ko>작은 언어의 엄밀한 수학적 정의에서 출발해 범주론과 도메인 이론, 기계 검증된 의존 타입 검사기와 최적화 컴파일러, 그리고 실제 VLIW·AI 가속기 스케줄러까지 하나의 일관된 편집 체제와 Lean 4 형식화로 연결한 7권의 공개 교재 허브입니다.</span><span data-en>A unified seven-book open-courseware series connecting operational and denotational semantics, category and domain theory, mechanized dependent type checkers and verified compilers in Lean 4, and cycle-accurate VLIW &amp; AI accelerator backend architecture.</span>
+      </p>
+
+      <div class="hero-search-row">
+        <button type="button" class="hero-search-box" data-open-palette>
+          <span class="hero-search-label">
+            <span aria-hidden="true">⌕</span>
+            <span><span data-ko>7권 전체 155개 장·절, Lean 4 소스, 용어집, 워크북, 45권 PDF 즉시 검색…</span><span data-en>Instant search across 155 chapters, Lean 4 modules, glossaries, workbooks &amp; 45 PDFs…</span></span>
+          </span>
+          <span class="hero-search-shortcuts">
+            <kbd>⌘K</kbd>
+            <kbd>/</kbd>
+          </span>
+        </button>
+
+        <div class="quick-query-bar">
+          <span><span data-ko>빠른 탐색:</span><span data-en>Try searching:</span></span>
+          <button type="button" class="quick-query-chip" data-open-palette data-preset-query="Kleene">Kleene lfp</button>
+          <button type="button" class="quick-query-chip" data-open-palette data-preset-query="NbE">NbE · Id-J</button>
+          <button type="button" class="quick-query-chip" data-open-palette data-preset-query="분리 논리"><span data-ko>분리 논리</span><span data-en>Separation Logic</span></button>
+          <button type="button" class="quick-query-chip" data-open-palette data-preset-query="initial algebra">Initial Algebra</button>
+          <button type="button" class="quick-query-chip" data-open-palette data-preset-query="시뮬레이션"><span data-ko>시뮬레이션</span><span data-en>Simulation</span></button>
+          <button type="button" class="quick-query-chip" data-open-palette data-preset-query="modulo">Modulo II</button>
+          <button type="button" class="quick-query-chip" data-open-palette data-preset-cat="pdf"><span data-ko>전체 45권 PDF</span><span data-en>All 45 PDFs</span></button>
+        </div>
+      </div>
+
+      <div class="metrics-strip" aria-label="Series statistics">
+        <div class="metric-card">
+          <span class="metric-value">7</span>
+          <span class="metric-label"><span data-ko>오픈코스웨어 교재 (6개 저장소)</span><span data-en>Open Textbooks (6 Repos)</span></span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">155</span>
+          <span class="metric-label"><span data-ko>색인된 본편 장·절 및 가이드</span><span data-en>Indexed Chapters &amp; Sections</span></span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">200+</span>
+          <span class="metric-label"><span data-ko>기계 검증된 Lean 4 모듈</span><span data-en>Mechanized Lean 4 Modules</span></span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">110+</span>
+          <span class="metric-label"><span data-ko>브라우저 Lean 워크북 · 위젯</span><span data-en>Interactive Workbooks &amp; Labs</span></span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-value">45</span>
+          <span class="metric-label"><span data-ko>2-Pass 조판 A4 PDF 권수</span><span data-en>Typeset A4 PDF Volumes</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum & Prerequisite Dependency Map (SVG v2) -->
+    <section id="curriculum-map" class="portal-section" aria-labelledby="curriculum-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Curriculum Architecture · SVG v2</span>
+          <h2 id="curriculum-heading" class="section-title">
+            <span data-ko>7권 커리큘럼 및 선수 학습 의존성 지도</span><span data-en>7-Book Curriculum &amp; Prerequisite Dependency Map</span>
+          </h2>
+          <p class="section-desc">
+            <span data-ko>네 가지 목적별 학습 트랙을 선택해 경로를 강조하거나, 그래프의 각 교재를 클릭해 상세 카드로 이동하세요.</span><span data-en>Filter by four guided learning tracks or click any textbook node to jump to its catalog entry.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="track-bar" role="toolbar" aria-label="Guided learning tracks">
+        <button type="button" class="track-chip is-active" data-track-chip="all" aria-pressed="true"><span data-ko>전체 7권 커리큘럼</span><span data-en>All 7 Textbooks</span></button>
+          <button type="button" class="track-chip" data-track-chip="track-1" aria-pressed="false"><span data-ko>① PL 기초 → 연구 심화</span><span data-en>① PL Foundations → Research</span></button>
+          <button type="button" class="track-chip" data-track-chip="track-2" aria-pressed="false"><span data-ko>② Lean 4 기계화 · 타입 이론</span><span data-en>② Lean 4 &amp; Type Theory</span></button>
+          <button type="button" class="track-chip" data-track-chip="track-3" aria-pressed="false"><span data-ko>③ 검증 · 시스템 컴파일러</span><span data-en>③ Verified &amp; Systems Compilers</span></button>
+          <button type="button" class="track-chip" data-track-chip="track-4" aria-pressed="false"><span data-ko>④ 수리 의미론 · 범주론</span><span data-en>④ Mathematical Semantics &amp; CT</span></button>
+      </div>
+
+      <div class="chapter-guide" data-track-banner="all">
+          <p><strong><span data-ko>시리즈 전체 지도.</span><span data-en>Series Overview.</span></strong> <span data-ko>6개 저장소에 걸쳐 발간된 7권의 오픈코스웨어 교재가 기초 의미론·범주론(I열) → 수리 의미론·Lean 4 기계화(II열) → 대학원 연구 심화·시스템 컴파일러(III열)로 연결됩니다. 위 트랙 칩이나 그래프의 각 교재를 누르면 선수 경로와 추천 읽기 순서가 강조됩니다.</span><span data-en>Seven open-access textbooks across six repositories connect foundational semantics &amp; category theory (Column I) through Lean 4 mechanization (Column II) to graduate PL theory &amp; VLIW/accelerator compiler engineering (Column III). Select a track chip or click any node to inspect its learning sequence.</span></p>
+        </div>
+        <div class="chapter-guide" data-track-banner="track-1" hidden>
+          <p><strong><span data-ko>PL 기초 → 연구 심화 트랙</span><span data-en>PL Foundations → Research Track</span>.</strong> <span data-ko>《프로그래밍 언어 이론》으로 실행·표시·공리적 의미론과 STLC·PCF를 다진 뒤, 《프로그래밍 언어의 수학》에서 초기 대수와 도메인 이론의 수학적 필연성을 확인하고, 《프로그램을 읽는 수학 (PL Deep Book)》의 분리 논리·세션 타입·약한 메모리 연구 주제로 진입합니다.</span><span data-en>Master operational, denotational, and axiomatic semantics in Programming Languages, uncover their initial-algebra and domain-theoretic foundations in Mathematics of PL, and advance to separation logic, session types, and weak memory in PL Deep Book.</span></p>
+          <p><strong><span data-ko>권장 독서 순서:</span><span data-en>Recommended Sequence:</span></strong> <span data-ko>1. 《프로그래밍 언어 이론》 → 2. 《프로그래밍 언어의 수학》 → 3. 《프로그램을 읽는 수학 (PL Deep Book)》</span><span data-en>1. Programming Languages → 2. Mathematics of Programming Languages → 3. The Mathematics of Reading Programs (PL Deep Book)</span></p>
+        </div>
+        <div class="chapter-guide" data-track-banner="track-2" hidden>
+          <p><strong><span data-ko>Lean 4 기계화 · 타입 이론 트랙</span><span data-en>Lean 4 Mechanization &amp; Type Theory Track</span>.</strong> <span data-ko>단순 타입과 정규화(《프로그래밍 언어 이론》)에서 출발해 《만들며 배우는 의존 타입》의 44개 워크북으로 Π/Σ·Id-J·NbE 양방향 검사기를 직접 구현하고, 《Lean 4와 컴파일러 검증》과 《PL Deep Book》(137개 Lean 모듈)으로 대규모 기계화 증명 역량을 완성합니다.</span><span data-en>Progress from STLC mechanization in Programming Languages to building a verified NbE bidirectional dependent type checker across 44 workbooks, then scale up to end-to-end compiler proofs and PL Deep Book’s 137 Lean 4 modules.</span></p>
+          <p><strong><span data-ko>권장 독서 순서:</span><span data-en>Recommended Sequence:</span></strong> <span data-ko>1. 《프로그래밍 언어 이론》 → 2. 《만들며 배우는 의존 타입》 → 3. 《Lean 4와 컴파일러 검증》 → 4. 《프로그램을 읽는 수학 (PL Deep Book)》</span><span data-en>1. Programming Languages → 2. Dependent Types in Lean 4 (By Construction) → 3. Compiler Verification in Lean 4 → 4. The Mathematics of Reading Programs (PL Deep Book)</span></p>
+        </div>
+        <div class="chapter-guide" data-track-banner="track-3" hidden>
+          <p><strong><span data-ko>검증 · 시스템 컴파일러 트랙</span><span data-en>Verified &amp; Systems Compiler Track</span>.</strong> <span data-ko>《프로그래밍 언어 이론》 1부·부록 A의 스택 기계 컴파일러와 정적 분석에서 시작해, 《Lean 4와 컴파일러 검증》에서 전방·후방 시뮬레이션 사슬을 증명하고, 《VLIW 및 가속기 컴파일러 아키텍처》에서 실제 패킷·타일 스케줄링과 번역 검증(Ch 14), 《PL Deep Book》 Part III 다단계 컴파일러 검증으로 확장합니다.</span><span data-en>Start from IMP compilation and static analysis (Appendix A), prove forward/backward simulation in Compiler Verification in Lean 4, engineer cycle-accurate VLIW &amp; AI tile schedulers with translation validation, and cap off with multi-pass verified compilation.</span></p>
+          <p><strong><span data-ko>권장 독서 순서:</span><span data-en>Recommended Sequence:</span></strong> <span data-ko>1. 《프로그래밍 언어 이론》 → 2. 《Lean 4와 컴파일러 검증》 → 3. 《VLIW 및 가속기 컴파일러 아키텍처》 → 4. 《프로그램을 읽는 수학 (PL Deep Book)》</span><span data-en>1. Programming Languages → 2. Compiler Verification in Lean 4 → 3. VLIW &amp; Accelerator Compiler Architecture → 4. The Mathematics of Reading Programs (PL Deep Book)</span></p>
+        </div>
+        <div class="chapter-guide" data-track-banner="track-4" hidden>
+          <p><strong><span data-ko>수리 의미론 · 범주론 트랙</span><span data-en>Mathematical Semantics &amp; Category Theory Track</span>.</strong> <span data-ko>Emily Riehl 원전을 따르는 《맥락 속의 범주론》으로 사상·함자·자연변환·보편성질을 익히고, 공유 CTiC/ 라이브러리로 연결된 《프로그래밍 언어의 수학》에서 Reynolds의 초기 대수·Kleene 고정점 의미론을 구성한 뒤, 《프로그래밍 언어 이론》 3부(PCF)와 《PL Deep Book》 M6 표시 의미론으로 심화합니다.</span><span data-en>Learn categories, functors, naturality, and universal properties with Riehl’s Category Theory in Context, cross directly via the shared CTiC/ Lean 4 library into Reynolds’s initial-algebra and domain semantics, and connect to PCF full abstraction and domain theory.</span></p>
+          <p><strong><span data-ko>권장 독서 순서:</span><span data-en>Recommended Sequence:</span></strong> <span data-ko>1. 《맥락 속의 범주론》 → 2. 《프로그래밍 언어의 수학》 → 3. 《프로그래밍 언어 이론》 → 4. 《프로그램을 읽는 수학 (PL Deep Book)》</span><span data-en>1. Category Theory in Context (Lean 4 Companion) → 2. Mathematics of Programming Languages → 3. Programming Languages → 4. The Mathematics of Reading Programs (PL Deep Book)</span></p>
+        </div>
+
+      <div class="svg-graph-frame">
+        <svg
+        class="curriculum-svg"
+        viewBox="0 0 1140 476"
+        role="img"
+        aria-labelledby="curriculum-svg-title curriculum-svg-desc"
+      >
+        <title id="curriculum-svg-title">7권 오픈코스웨어 커리큘럼 및 선수 의존성 그래프 / 7-Book OpenCourseWare Curriculum &amp; Prerequisite Dependency Graph</title>
+        <desc id="curriculum-svg-desc">의미론과 범주론 기초(1열)에서 수리 의미론 및 Lean 4 기계화(2열)를 거쳐 대학원 연구 심화 및 VLIW·가속기 시스템 컴파일러(3열)로 이어지는 7권의 선수 학습 관계도.</desc>
+        <defs>
+          <marker id="arrow-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="context-stroke" />
+          </marker>
+        </defs>
+
+        <!-- 3 Architectural Tier Swimlanes -->
+        <rect class="svg-lane-rect" x="14" y="14" width="332" height="446" rx="9" />
+        <text class="svg-lane-heading" data-ko x="30" y="37">I. 의미론 · 범주론 기초 (FOUNDATIONS)</text>
+        <text class="svg-lane-heading" data-en x="30" y="37">I. SEMANTICS &amp; CATEGORICAL FOUNDATIONS</text>
+
+        <rect class="svg-lane-rect" x="404" y="14" width="332" height="446" rx="9" />
+        <text class="svg-lane-heading" data-ko x="420" y="37">II. 수리 의미론 · LEAN 4 기계화</text>
+        <text class="svg-lane-heading" data-en x="420" y="37">II. MATHEMATICAL SEMANTICS &amp; LEAN 4</text>
+
+        <rect class="svg-lane-rect" x="794" y="14" width="332" height="446" rx="9" />
+        <text class="svg-lane-heading" data-ko x="810" y="37">III. 연구 심화 · 시스템 컴파일러</text>
+        <text class="svg-lane-heading" data-en x="810" y="37">III. RESEARCH DEPTH &amp; SYSTEMS COMPILERS</text>
+
+        <!-- Directed Prerequisite Bezier Edges -->
+        <g class="svg-edge-group" data-svg-edge="edge-pl-to-ctic-pl">
+      <title>구문 귀납 · 표시 의미론 / AST fold &amp; denotation</title>
+      <path class="svg-edge-path" d="M 332 178 C 374 178, 372 378, 418 378" marker-end="url(#arrow-head)" />
+    </g>
+        <g class="svg-edge-group" data-svg-edge="edge-ctic-to-ctic-pl">
+      <title>공유 CTiC/ 보편성질 / Shared CTiC/ universal properties</title>
+      <path class="svg-edge-path" d="M 332 396 C 368 396, 382 414, 418 414" marker-end="url(#arrow-head)" />
+    </g>
+        <g class="svg-edge-group" data-svg-edge="edge-pl-to-dt">
+      <title>STLC · 논리 관계 정규화 / STLC &amp; normalization</title>
+      <path class="svg-edge-path" d="M 332 114 C 368 114, 382 114, 418 114" marker-end="url(#arrow-head)" />
+    </g>
+        <g class="svg-edge-group" data-svg-edge="edge-pl-to-cv">
+      <title>큰걸음/작은걸음 · 부록 A / Big/small-step &amp; App. A</title>
+      <path class="svg-edge-path" d="M 332 146 C 374 146, 376 248, 418 248" marker-end="url(#arrow-head)" />
+    </g>
+        <g class="svg-edge-group" data-svg-edge="edge-dt-to-cv">
+      <title>Lean 4 귀납 증명 기법 / Lean 4 proof engineering</title>
+      <path class="svg-edge-path" d="M 570 174 L 570 202" marker-end="url(#arrow-head)" />
+    </g>
+        <g class="svg-edge-group" data-svg-edge="edge-ctic-pl-to-deep">
+      <title>ω-cpo · 고정점 → M6 / ω-cpo &amp; Kleene lfp → M6</title>
+      <path class="svg-edge-path" d="M 722 386 C 770 386, 764 196, 808 196" marker-end="url(#arrow-head)" />
+    </g>
+        <g class="svg-edge-group" data-svg-edge="edge-pl-to-deep">
+      <title>타입 · 효과 · PCF 기초 / Types, effects &amp; PCF core</title>
+      <path class="svg-edge-path" d="M 250 76 C 360 32, 710 32, 850 72" marker-end="url(#arrow-head)" />
+    </g>
+        <g class="svg-edge-group" data-svg-edge="edge-dt-to-deep">
+      <title>의존 커널 · NbE → M5 / Dependent kernel → M5</title>
+      <path class="svg-edge-path" d="M 722 114 C 758 114, 772 114, 808 114" marker-end="url(#arrow-head)" />
+    </g>
+        <g class="svg-edge-group" data-svg-edge="edge-cv-to-deep">
+      <title>시뮬레이션 → TB 검증 트랙 / Simulation → Part III TB</title>
+      <path class="svg-edge-path" d="M 722 238 C 764 238, 766 156, 808 156" marker-end="url(#arrow-head)" />
+    </g>
+        <g class="svg-edge-group" data-svg-edge="edge-cv-to-vliw">
+      <title>코드 생성 계약 → 14장 검증 / Compiler contract → Ch 14 trust</title>
+      <path class="svg-edge-path" d="M 722 278 C 764 278, 766 362, 808 362" marker-end="url(#arrow-head)" />
+    </g>
+
+        <!-- 7 Interactive Textbook Nodes -->
+        <g
+          class="svg-book-node"
+          data-svg-book="programming-languages"
+          tabindex="0"
+          role="button"
+          aria-label="프로그래밍 언어 이론 (Programming Languages)"
+        >
+          <rect class="svg-node-box" x="28" y="76" width="304" height="124" rx="7" />
+          <rect class="svg-node-bar" x="28" y="76" width="5" height="124" rx="2.5" />
+          <text class="svg-node-code" x="44" y="98">PL-CORE</text>
+          <text class="svg-node-lang" x="318" y="98" text-anchor="end">KO · EN</text>
+          <g data-svg-step style="display:none">
+            <rect class="svg-step-pill" x="260" y="84" width="58" height="19" rx="4" />
+            <text class="svg-step-text" x="289" y="97" text-anchor="middle">STEP <tspan data-svg-step-num>1</tspan></text>
+          </g>
+          <text class="svg-node-title" data-ko x="44" y="123">프로그래밍 언어 이론</text>
+          <text class="svg-node-title" data-en x="44" y="123">Programming Languages</text>
+          <text class="svg-node-sub" data-ko x="44" y="146">실행·표시·공리 의미론 · 타입 · 효과 · PCF</text>
+          <text class="svg-node-sub" data-en x="44" y="146">IMP Semantics · STLC · Effects · Logical Relations</text>
+          <text class="svg-node-meta" data-ko x="44" y="172">38장 규모 + 부록 A · 한/영 · PDF 10권</text>
+          <text class="svg-node-meta" data-en x="44" y="172">38 Sessions + App. A · EN/KO · 10 PDFs</text>
+        </g>
+        <g
+          class="svg-book-node"
+          data-svg-book="ctic-lean"
+          tabindex="0"
+          role="button"
+          aria-label="맥락 속의 범주론 (Category Theory in Context)"
+        >
+          <rect class="svg-node-box" x="28" y="322" width="304" height="118" rx="7" />
+          <rect class="svg-node-bar" x="28" y="322" width="5" height="118" rx="2.5" />
+          <text class="svg-node-code" x="44" y="344">CTiC</text>
+          <text class="svg-node-lang" x="318" y="344" text-anchor="end">KO</text>
+          <g data-svg-step style="display:none">
+            <rect class="svg-step-pill" x="260" y="330" width="58" height="19" rx="4" />
+            <text class="svg-step-text" x="289" y="343" text-anchor="middle">STEP <tspan data-svg-step-num>1</tspan></text>
+          </g>
+          <text class="svg-node-title" data-ko x="44" y="369">맥락 속의 범주론</text>
+          <text class="svg-node-title" data-en x="44" y="369">Category Theory in Context</text>
+          <text class="svg-node-sub" data-ko x="44" y="392">Emily Riehl 원전 절 구성 · 공유 CTiC/</text>
+          <text class="svg-node-sub" data-en x="44" y="392">Riehl Companion · Functors · Universal Properties</text>
+          <text class="svg-node-meta" data-ko x="44" y="418">Lean 입문 + 1장(§1.1–1.7) · 한국어 · PDF 1권</text>
+          <text class="svg-node-meta" data-en x="44" y="418">Reading Lean + Ch 1 (§1.1–1.7) · KO · 1 PDF</text>
+        </g>
+        <g
+          class="svg-book-node"
+          data-svg-book="lean4-dependent-types"
+          tabindex="0"
+          role="button"
+          aria-label="만들며 배우는 의존 타입 (Dependent Types in Lean 4)"
+        >
+          <rect class="svg-node-box" x="418" y="62" width="304" height="112" rx="7" />
+          <rect class="svg-node-bar" x="418" y="62" width="5" height="112" rx="2.5" />
+          <text class="svg-node-code" x="434" y="84">DT-LEAN4</text>
+          <text class="svg-node-lang" x="708" y="84" text-anchor="end">KO · EN</text>
+          <g data-svg-step style="display:none">
+            <rect class="svg-step-pill" x="650" y="70" width="58" height="19" rx="4" />
+            <text class="svg-step-text" x="679" y="83" text-anchor="middle">STEP <tspan data-svg-step-num>1</tspan></text>
+          </g>
+          <text class="svg-node-title" data-ko x="434" y="109">만들며 배우는 의존 타입</text>
+          <text class="svg-node-title" data-en x="434" y="109">Dependent Types in Lean 4</text>
+          <text class="svg-node-sub" data-ko x="434" y="132">Π/Σ · Id-J · NbE 양방향 검사기 · 합류성</text>
+          <text class="svg-node-sub" data-en x="434" y="132">Π/Σ · Id-J · NbE Bidirectional Checker · Safety</text>
+          <text class="svg-node-meta" data-ko x="434" y="158">4부 11장 · 워크북 44개 · 한/영 · PDF 10권</text>
+          <text class="svg-node-meta" data-en x="434" y="158">4 Parts · 11 Chs · 44 Workbooks · 10 PDFs</text>
+        </g>
+        <g
+          class="svg-book-node"
+          data-svg-book="lean4-compiler-verification"
+          tabindex="0"
+          role="button"
+          aria-label="Lean 4와 컴파일러 검증 (Compiler Verification in Lean 4)"
+        >
+          <rect class="svg-node-box" x="418" y="202" width="304" height="112" rx="7" />
+          <rect class="svg-node-bar" x="418" y="202" width="5" height="112" rx="2.5" />
+          <text class="svg-node-code" x="434" y="224">CV-LEAN4</text>
+          <text class="svg-node-lang" x="708" y="224" text-anchor="end">KO · EN</text>
+          <g data-svg-step style="display:none">
+            <rect class="svg-step-pill" x="650" y="210" width="58" height="19" rx="4" />
+            <text class="svg-step-text" x="679" y="223" text-anchor="middle">STEP <tspan data-svg-step-num>1</tspan></text>
+          </g>
+          <text class="svg-node-title" data-ko x="434" y="249">Lean 4와 컴파일러 검증</text>
+          <text class="svg-node-title" data-en x="434" y="249">Compiler Verification in Lean 4</text>
+          <text class="svg-node-sub" data-ko x="434" y="272">최적화기 · 스택 기계 평탄화 · 전방/후방 시뮬레이션</text>
+          <text class="svg-node-sub" data-en x="434" y="272">Verified Optimizer · Stack Codegen · Simulation</text>
+          <text class="svg-node-meta" data-ko x="434" y="298">3부 11장(0–10장) · 67 실습 · 한/영 · PDF 8권</text>
+          <text class="svg-node-meta" data-en x="434" y="298">3 Parts · Ch 00–10 · 67 Labs · EN/KO · 8 PDFs</text>
+        </g>
+        <g
+          class="svg-book-node"
+          data-svg-book="ctic-lean-pl"
+          tabindex="0"
+          role="button"
+          aria-label="프로그래밍 언어의 수학 (Mathematics of Programming Languages)"
+        >
+          <rect class="svg-node-box" x="418" y="342" width="304" height="112" rx="7" />
+          <rect class="svg-node-bar" x="418" y="342" width="5" height="112" rx="2.5" />
+          <text class="svg-node-code" x="434" y="364">CTiC-PL</text>
+          <text class="svg-node-lang" x="708" y="364" text-anchor="end">KO</text>
+          <g data-svg-step style="display:none">
+            <rect class="svg-step-pill" x="650" y="350" width="58" height="19" rx="4" />
+            <text class="svg-step-text" x="679" y="363" text-anchor="middle">STEP <tspan data-svg-step-num>1</tspan></text>
+          </g>
+          <text class="svg-node-title" data-ko x="434" y="389">프로그래밍 언어의 수학</text>
+          <text class="svg-node-title" data-en x="434" y="389">Mathematics of Programming Languages</text>
+          <text class="svg-node-sub" data-ko x="434" y="412">Reynolds 초기 대수 · ω-cpo · Kleene 고정점</text>
+          <text class="svg-node-sub" data-en x="434" y="412">Initial Algebras · ω-cpos · Kleene Fixed Points</text>
+          <text class="svg-node-meta" data-ko x="434" y="438">준비 + 1장 + PL 연결 A · 한국어 · PDF 1권</text>
+          <text class="svg-node-meta" data-en x="434" y="438">Prelim + Ch 1 + Interlude A · KO · 1 PDF</text>
+        </g>
+        <g
+          class="svg-book-node"
+          data-svg-book="pl-deep-book"
+          tabindex="0"
+          role="button"
+          aria-label="프로그램을 읽는 수학 (PL Deep Book) (PL Deep Book (Graduate PL Theory))"
+        >
+          <rect class="svg-node-box" x="808" y="72" width="304" height="146" rx="7" />
+          <rect class="svg-node-bar" x="808" y="72" width="5" height="146" rx="2.5" />
+          <text class="svg-node-code" x="824" y="94">PL-DEEP</text>
+          <text class="svg-node-lang" x="1098" y="94" text-anchor="end">KO · EN</text>
+          <g data-svg-step style="display:none">
+            <rect class="svg-step-pill" x="1040" y="80" width="58" height="19" rx="4" />
+            <text class="svg-step-text" x="1069" y="93" text-anchor="middle">STEP <tspan data-svg-step-num>1</tspan></text>
+          </g>
+          <text class="svg-node-title" data-ko x="824" y="119">프로그램을 읽는 수학 (PL Deep Book)</text>
+          <text class="svg-node-title" data-en x="824" y="119">PL Deep Book (Graduate PL Theory)</text>
+          <text class="svg-node-sub" data-ko x="824" y="142">논리 관계 · 의존 커널 · 도메인 · 분리 논리 · 세션 타입</text>
+          <text class="svg-node-sub" data-en x="824" y="142">Logical Relations · Separation Logic · Session Types</text>
+          <text class="svg-node-meta" data-ko x="824" y="168">3부 9모듈 43장 · 137 Lean 모듈 · 한/영 · PDF 8권</text>
+          <text class="svg-node-meta" data-en x="824" y="168">3 Parts · 43 Chs · 137 Lean Modules · 8 PDFs</text>
+        </g>
+        <g
+          class="svg-book-node"
+          data-svg-book="vliw-compiler-book"
+          tabindex="0"
+          role="button"
+          aria-label="VLIW 및 가속기 컴파일러 아키텍처 (VLIW &amp; Accelerator Compilers)"
+        >
+          <rect class="svg-node-box" x="808" y="302" width="304" height="132" rx="7" />
+          <rect class="svg-node-bar" x="808" y="302" width="5" height="132" rx="2.5" />
+          <text class="svg-node-code" x="824" y="324">VLIW-ARCH</text>
+          <text class="svg-node-lang" x="1098" y="324" text-anchor="end">KO</text>
+          <g data-svg-step style="display:none">
+            <rect class="svg-step-pill" x="1040" y="310" width="58" height="19" rx="4" />
+            <text class="svg-step-text" x="1069" y="323" text-anchor="middle">STEP <tspan data-svg-step-num>1</tspan></text>
+          </g>
+          <text class="svg-node-title" data-ko x="824" y="349">VLIW 및 가속기 컴파일러 아키텍처</text>
+          <text class="svg-node-title" data-en x="824" y="349">VLIW &amp; Accelerator Compilers</text>
+          <text class="svg-node-sub" data-ko x="824" y="372">리스트/모듈로 스케줄링 · 클러스터 · 타일 파이프라인</text>
+          <text class="svg-node-sub" data-en x="824" y="372">Modulo Scheduling · Clusters · Tensor/Tile Pipelines</text>
+          <text class="svg-node-meta" data-ko x="824" y="398">5부 15장 + 부록 A·B · 사이클 위젯 · PDF 7권</text>
+          <text class="svg-node-meta" data-en x="824" y="398">5 Parts · 15 Chs + App. A/B · Widgets · 7 PDFs</text>
+        </g>
+      </svg>
+        <div class="graph-caption">
+          <span><span data-ko>실선 화살표(→)는 핵심 개념·기계화 기법의 선수 연결을 나타냅니다. 노드에 마우스를 올리거나 포커스하면 인접 경로가 함께 강조됩니다.</span><span data-en>Directed arrows (→) denote conceptual &amp; mechanization prerequisites. Hover or focus any textbook node to inspect its immediate neighbors.</span></span>
+          <span><span data-ko>다크 모드 자동 적응형 SVG v2</span><span data-en>Dark-mode adaptive inline SVG v2</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-Book Curriculum Catalog -->
+    <section id="catalog" class="portal-section" aria-labelledby="catalog-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Series Catalog</span>
+          <h2 id="catalog-heading" class="section-title">
+            <span data-ko>7권 공개 교재 상세 카탈로그</span><span data-en>Complete 7-Book Series Catalog</span>
+          </h2>
+          <p class="section-desc">
+            <span data-ko>모든 교재는 브라우저에서 즉시 읽을 수 있으며, 상단 언어 토글(한국어/EN)에 맞춰 해당 판본으로 연결됩니다.</span><span data-en>Every textbook is freely readable online; links automatically target the Korean or English edition matching your active UI language.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <span id="catalog-filter-count" data-visible-count="7">
+          <span data-ko>시리즈 전체 7권 표시 중 (6개 저장소)</span><span data-en>Showing all 7 textbooks across 6 repositories</span>
+        </span>
+        <button type="button" class="link-reset-btn" data-reset-track>
+          <span data-ko>전체 7권 순서 초기화</span><span data-en>Reset to All 7 Books</span>
+        </button>
+      </div>
+
+      <div id="book-catalog-grid" class="book-grid">
+        <article
+            class="book-card book-card--featured"
+            id="book-programming-languages"
+            data-book-card="programming-languages"
+            data-default-order="1"
+          >
+            <div>
+              <div class="card-meta-row">
+                <div class="card-badges">
+                  <span class="pill pill--step" data-card-step hidden>STEP 1</span>
+                  <span class="pill pill--code">PL-CORE</span>
+                  <span class="pill pill--lang">KO · EN</span>
+                  <span class="pill pill--pdf">10 A4 PDFs</span>
+                </div>
+                <a
+                  class="release-badge"
+                  href="https://github.com/Maokami/programming-languages/commit/903d2a08bf3dc48df70e1e4d00d5bab88a929f9b"
+                  data-release-url="https://maokami.github.io/programming-languages/release.json"
+                  data-repo-url="https://github.com/Maokami/programming-languages"
+                  data-release-state="snapshot"
+                  title="Deployed revision (programming-languages)"
+                >
+                  <span class="release-dot" data-release-dot></span>
+                  <span>rev</span>
+                  <code data-release-sha>903d2a0</code>
+                </a>
+              </div>
+
+              <h3 class="card-title">
+                <a
+                  href="https://maokami.github.io/programming-languages/ko/"
+                  data-href-ko="https://maokami.github.io/programming-languages/ko/"
+                  data-href-en="https://maokami.github.io/programming-languages/"
+                ><span data-ko>프로그래밍 언어 이론</span><span data-en>Programming Languages</span></a>
+              </h3>
+              <p class="card-subtitle"><span data-ko>실행·표시·공리적 의미론, 타입 시스템, 계산 효과, 논리 관계와 Lean 4 기계화</span><span data-en>Operational, Denotational &amp; Axiomatic Semantics, Type Systems, Effects, Logical Relations &amp; Lean 4</span></p>
+              <p class="card-stats-line"><span data-ko>38장 규모 + 부록 A (A.1–A.7) · 한/영 대역 · A4 PDF 10권</span><span data-en>38-Session Scale + Appendix A (A.1–A.7) · EN &amp; KO · 10 A4 PDFs</span></p>
+              <p class="card-summary"><span data-ko>작은 명령형 언어 IMP의 세 가지 의미론 동치에서 출발해 람다 계산·단순 타입·서브타이핑·상태와 예외·논리 관계·PCF 완전 추상화, 그리고 부록 A의 검증된 스택 기계 컴파일러와 정적 분석까지 한 호흡으로 관통하는 시리즈의 중심 기초 교재입니다.</span><span data-en>The foundational spine of the series: from the equivalence of operational, denotational, and Hoare semantics on IMP through typed lambda-calculi, subtyping, mutable references, logical relations, PCF adequacy, and Appendix A’s verified stack-machine compiler and static analysis.</span></p>
+              <ul class="card-highlights">
+              <li><span data-ko>IMP · 스택 기계 · 람다 언어 참조 카드 3종 및 영한 대역 용어집 수록</span><span data-en>Includes 3 formal language reference cards (IMP, Stack Machine, Lambda) &amp; bilingual glossary</span></li>
+              <li><span data-ko>브라우저 내장 Lean 4 플레이그라운드 워크북 및 기계 검증된 의미론 모듈 연동</span><span data-en>Integrated browser Lean 4 Playground workbooks &amp; mechanized semantics source viewer</span></li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a
+                class="btn-primary"
+                href="https://maokami.github.io/programming-languages/ko/"
+                data-href-ko="https://maokami.github.io/programming-languages/ko/"
+                data-href-en="https://maokami.github.io/programming-languages/"
+              ><span data-ko>웹 교재 읽기 →</span><span data-en>Read Online →</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/programming-languages/lean/"
+                data-href-ko="https://maokami.github.io/programming-languages/lean/"
+                data-href-en="https://maokami.github.io/programming-languages/lean/"
+              ><span data-ko>Lean 4 소스</span><span data-en>Lean 4 Sources</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/programming-languages/ko/glossary/"
+                data-href-ko="https://maokami.github.io/programming-languages/ko/glossary/"
+                data-href-en="https://maokami.github.io/programming-languages/glossary/"
+              ><span data-ko>영한 용어집</span><span data-en>Glossary</span></a>
+              <a
+                class="btn-secondary"
+                href="https://github.com/Maokami/programming-languages"
+                data-href-ko="https://github.com/Maokami/programming-languages"
+                data-href-en="https://github.com/Maokami/programming-languages"
+              ><span data-ko>GitHub ↗</span><span data-en>GitHub ↗</span></a>
+              <a
+                class="btn-secondary"
+                href="#shelf-programming-languages"
+                data-open-pdf-shelf="programming-languages"
+              ><span data-ko>PDF (10) ↓</span><span data-en>PDFs (10) ↓</span></a>
+            </div>
+          </article>
+          <article
+            class="book-card"
+            id="book-pl-deep-book"
+            data-book-card="pl-deep-book"
+            data-default-order="2"
+          >
+            <div>
+              <div class="card-meta-row">
+                <div class="card-badges">
+                  <span class="pill pill--step" data-card-step hidden>STEP 1</span>
+                  <span class="pill pill--code">PL-DEEP</span>
+                  <span class="pill pill--lang">KO · EN</span>
+                  <span class="pill pill--pdf">8 A4 PDFs</span>
+                </div>
+                <a
+                  class="release-badge"
+                  href="https://github.com/Maokami/pl-deep-book/commit/52ccdd65d1aca7d3b989a091bba8d7efd3617c14"
+                  data-release-url="https://maokami.github.io/pl-deep-book/release.json"
+                  data-repo-url="https://github.com/Maokami/pl-deep-book"
+                  data-release-state="snapshot"
+                  title="Deployed revision (pl-deep-book)"
+                >
+                  <span class="release-dot" data-release-dot></span>
+                  <span>rev</span>
+                  <code data-release-sha>52ccdd6</code>
+                </a>
+              </div>
+
+              <h3 class="card-title">
+                <a
+                  href="https://maokami.github.io/pl-deep-book/ko/"
+                  data-href-ko="https://maokami.github.io/pl-deep-book/ko/"
+                  data-href-en="https://maokami.github.io/pl-deep-book/"
+                ><span data-ko>프로그램을 읽는 수학 (PL Deep Book)</span><span data-en>The Mathematics of Reading Programs (PL Deep Book)</span></a>
+              </h3>
+              <p class="card-subtitle"><span data-ko>대학원·연구 심화 PL 이론 3부 9모듈 43장 + 별책 344문항 · 137개 Lean 4 모듈</span><span data-en>Graduate &amp; Research-Depth PL Theory across 3 Parts / 9 Modules / 43 Chapters · 137 Lean 4 Modules</span></p>
+              <p class="card-stats-line"><span data-ko>3부 9모듈 43장 + 별책 43권 · 한/영 대역 · A4 PDF 8권</span><span data-en>3 Parts · 9 Modules · 43 Chapters + 43 Workbooks · KO &amp; EN · 8 A4 PDFs</span></p>
+              <p class="card-summary"><span data-ko>수리논리와 귀납 구조(Part I)에서 출발해 System F·양방향 추론·논리적 관계·의존 타입 커널·도메인 의미론·분리 논리·요약 해석·세션 타입(Part II), 그리고 약한 메모리 모형과 다단계 검증 컴파일러 연구 트랙(Part III)까지 완주하는 연구 수준 종합서입니다.</span><span data-en>Graduate synthesis spanning mathematical logic and induction (Part I), System F, bidirectional inference, logical relations, dependent kernels, domain semantics, separation logic, abstract interpretation, and session types (Part II), to weak memory and multi-pass verified compilation (Part III).</span></p>
+              <ul class="card-highlights">
+              <li><span data-ko>137개 Lean 4 형식화 모듈과 장별 추가 연습 워크북 43권(344문항) 완전 수록</span><span data-en>Mechanized across 137 Lean 4 modules with 43 companion exercise workbooks (344 problems)</span></li>
+              <li><span data-ko>120주 학습 로드맵, 증명 전 자가 진단, 기초 PL 강의 연결 브리지 제공</span><span data-en>Includes 120-week study schedule, pre-proof diagnostic, and PL course bridge guide</span></li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a
+                class="btn-primary"
+                href="https://maokami.github.io/pl-deep-book/ko/"
+                data-href-ko="https://maokami.github.io/pl-deep-book/ko/"
+                data-href-en="https://maokami.github.io/pl-deep-book/"
+              ><span data-ko>웹 교재 읽기 →</span><span data-en>Read Online →</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/pl-deep-book/lean/"
+                data-href-ko="https://maokami.github.io/pl-deep-book/lean/"
+                data-href-en="https://maokami.github.io/pl-deep-book/lean/"
+              ><span data-ko>Lean 4 소스 (137)</span><span data-en>Lean 4 Sources (137)</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/pl-deep-book/ko/first-lesson/"
+                data-href-ko="https://maokami.github.io/pl-deep-book/ko/first-lesson/"
+                data-href-en="https://maokami.github.io/pl-deep-book/first-lesson/"
+              ><span data-ko>첫 수업 · 진단</span><span data-en>First Lesson</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/pl-deep-book/ko/glossary/"
+                data-href-ko="https://maokami.github.io/pl-deep-book/ko/glossary/"
+                data-href-en="https://maokami.github.io/pl-deep-book/glossary/"
+              ><span data-ko>용어집</span><span data-en>Glossary</span></a>
+              <a
+                class="btn-secondary"
+                href="#shelf-pl-deep-book"
+                data-open-pdf-shelf="pl-deep-book"
+              ><span data-ko>PDF (8) ↓</span><span data-en>PDFs (8) ↓</span></a>
+            </div>
+          </article>
+          <article
+            class="book-card"
+            id="book-ctic-lean-pl"
+            data-book-card="ctic-lean-pl"
+            data-default-order="3"
+          >
+            <div>
+              <div class="card-meta-row">
+                <div class="card-badges">
+                  <span class="pill pill--step" data-card-step hidden>STEP 1</span>
+                  <span class="pill pill--code">CTiC-PL</span>
+                  <span class="pill pill--lang">KO</span>
+                  <span class="pill pill--pdf">1 A4 PDF</span>
+                </div>
+                <a
+                  class="release-badge"
+                  href="https://github.com/Maokami/ctic-lean/commit/15a14c514283851e6e1680797c0a7b87bc9d3d90"
+                  data-release-url="https://maokami.github.io/ctic-lean/pl/release.json"
+                  data-repo-url="https://github.com/Maokami/ctic-lean"
+                  data-release-state="snapshot"
+                  title="Deployed revision (ctic-lean)"
+                >
+                  <span class="release-dot" data-release-dot></span>
+                  <span>rev</span>
+                  <code data-release-sha>15a14c5</code>
+                </a>
+              </div>
+
+              <h3 class="card-title">
+                <a
+                  href="https://maokami.github.io/ctic-lean/pl/"
+                  data-href-ko="https://maokami.github.io/ctic-lean/pl/"
+                  data-href-en="https://maokami.github.io/ctic-lean/pl/"
+                ><span data-ko>프로그래밍 언어의 수학</span><span data-en>Mathematics of Programming Languages</span></a>
+              </h3>
+              <p class="card-subtitle"><span data-ko>Reynolds 《Theories of Programming Languages》의 범주론·도메인 이론 기초와 Lean 4 형식화</span><span data-en>Categorical &amp; Domain-Theoretic Foundations of Reynolds’s Theories of Programming Languages in Lean 4</span></p>
+              <p class="card-stats-line"><span data-ko>준비 + 1장(§1.1–1.7) + PL 연결 A(A.1–A.3) · 한국어 · A4 PDF 1권</span><span data-en>Preliminaries + Ch 1 (§1.1–1.7) + PL Interlude A · Korean · 1 A4 PDF</span></p>
+              <p class="card-summary"><span data-ko>“추상 구문은 initial algebra이고 의미 방정식은 유일한 catamorphism이다”라는 Reynolds 1.2절의 통찰부터, 왜 while 루프는 구문의 초기성만으로 닫히지 않고 ω-cpo 위의 Kleene 최소 고정점을 요구하는지까지 자체 구축한 CTiC/ 및 Dom/ 라이브러리로 증명합니다.</span><span data-en>Formalizes Reynolds’s insight that abstract syntax is an initial algebra and denotational equations define a unique catamorphism, up to the exact boundary where while-loops require ω-cpos and Kleene least fixed points in Lean 4.</span></p>
+              <ul class="card-highlights">
+              <li><span data-ko>Mathlib 범주론에 의존하지 않고 처음부터 직접 구축한 CTiC/ · Dom/ · PL/ 검증 코드</span><span data-en>Built from scratch on custom CTiC/, Dom/, and PL/ Lean 4 libraries with 10 browser workbooks</span></li>
+              <li><span data-ko>자매 교재 《맥락 속의 범주론》과 절 단위로 1:1 교차 전환 가능한 이중 트랙 설계</span><span data-en>Section-by-section cross-switcher linking abstract category theory directly to PL semantics</span></li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a
+                class="btn-primary"
+                href="https://maokami.github.io/ctic-lean/pl/"
+                data-href-ko="https://maokami.github.io/ctic-lean/pl/"
+                data-href-en="https://maokami.github.io/ctic-lean/pl/"
+              ><span data-ko>웹 교재 읽기 →</span><span data-en>Read Online (KO) →</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/ctic-lean/pl/lean/"
+                data-href-ko="https://maokami.github.io/ctic-lean/pl/lean/"
+                data-href-en="https://maokami.github.io/ctic-lean/pl/lean/"
+              ><span data-ko>Lean 4 소스</span><span data-en>Lean 4 Sources</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/ctic-lean/pl/glossary/"
+                data-href-ko="https://maokami.github.io/ctic-lean/pl/glossary/"
+                data-href-en="https://maokami.github.io/ctic-lean/pl/glossary/"
+              ><span data-ko>용어집</span><span data-en>Glossary</span></a>
+              <a
+                class="btn-secondary"
+                href="https://github.com/Maokami/ctic-lean"
+                data-href-ko="https://github.com/Maokami/ctic-lean"
+                data-href-en="https://github.com/Maokami/ctic-lean"
+              ><span data-ko>GitHub ↗</span><span data-en>GitHub ↗</span></a>
+              <a
+                class="btn-secondary"
+                href="#shelf-ctic-lean-pl"
+                data-open-pdf-shelf="ctic-lean-pl"
+              ><span data-ko>PDF (1) ↓</span><span data-en>PDFs (1) ↓</span></a>
+            </div>
+          </article>
+          <article
+            class="book-card"
+            id="book-ctic-lean"
+            data-book-card="ctic-lean"
+            data-default-order="4"
+          >
+            <div>
+              <div class="card-meta-row">
+                <div class="card-badges">
+                  <span class="pill pill--step" data-card-step hidden>STEP 1</span>
+                  <span class="pill pill--code">CTiC</span>
+                  <span class="pill pill--lang">KO</span>
+                  <span class="pill pill--pdf">1 A4 PDF</span>
+                </div>
+                <a
+                  class="release-badge"
+                  href="https://github.com/Maokami/ctic-lean/commit/15a14c514283851e6e1680797c0a7b87bc9d3d90"
+                  data-release-url="https://maokami.github.io/ctic-lean/release.json"
+                  data-repo-url="https://github.com/Maokami/ctic-lean"
+                  data-release-state="snapshot"
+                  title="Deployed revision (ctic-lean)"
+                >
+                  <span class="release-dot" data-release-dot></span>
+                  <span>rev</span>
+                  <code data-release-sha>15a14c5</code>
+                </a>
+              </div>
+
+              <h3 class="card-title">
+                <a
+                  href="https://maokami.github.io/ctic-lean/"
+                  data-href-ko="https://maokami.github.io/ctic-lean/"
+                  data-href-en="https://maokami.github.io/ctic-lean/"
+                ><span data-ko>맥락 속의 범주론</span><span data-en>Category Theory in Context (Lean 4 Companion)</span></a>
+              </h3>
+              <p class="card-subtitle"><span data-ko>Emily Riehl 《Category Theory in Context》 원전 절 구성 그대로 읽는 Lean 4 형식화 강의 노트</span><span data-en>Section-by-Section Lean 4 Formalization Companion to Emily Riehl’s Category Theory in Context</span></p>
+              <p class="card-stats-line"><span data-ko>Lean 입문 + 1장(§1.1–1.7) + 공유 CTiC/ · 한국어 · A4 PDF 1권</span><span data-en>Reading Lean + Ch 1 (§1.1–1.7) + Shared CTiC/ · Korean · 1 A4 PDF</span></p>
+              <p class="card-summary"><span data-ko>군·환·가군·위상공간·순서에서 출발해 범주, 쌍대성, 함자, 자연변환, 범주의 동치(정리 1.5.9), 다이어그램 추적, 2-범주까지 원전의 정의·정리 번호를 그대로 보존하며 생략된 증명 단계를 채우고 Lean 4 커널로 검증합니다.</span><span data-en>Follows Emily Riehl’s numbering theorem-for-theorem—categories, duality, functoriality, naturality, equivalence of categories, diagram chasing, and the 2-category Cat—filling in implicit proof steps and checking them in Lean 4.</span></p>
+              <ul class="card-highlights">
+              <li><span data-ko>Lean을 처음 접하는 수학 독자를 위한 「Lean을 읽는 법」 입문 장 수록</span><span data-en>Includes a self-contained “How to Read Lean 4” primer for mathematical readers</span></li>
+              <li><span data-ko>《프로그래밍 언어의 수학》과 단일 CTiC/ 범주론 라이브러리를 공유하여 순수 수학과 PL을 연결</span><span data-en>Shares the exact CTiC/ Lean 4 formalization library with Mathematics of Programming Languages</span></li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a
+                class="btn-primary"
+                href="https://maokami.github.io/ctic-lean/"
+                data-href-ko="https://maokami.github.io/ctic-lean/"
+                data-href-en="https://maokami.github.io/ctic-lean/"
+              ><span data-ko>웹 교재 읽기 →</span><span data-en>Read Online (KO) →</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/ctic-lean/lean/"
+                data-href-ko="https://maokami.github.io/ctic-lean/lean/"
+                data-href-en="https://maokami.github.io/ctic-lean/lean/"
+              ><span data-ko>Lean 4 소스</span><span data-en>Lean 4 Sources</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/ctic-lean/glossary/"
+                data-href-ko="https://maokami.github.io/ctic-lean/glossary/"
+                data-href-en="https://maokami.github.io/ctic-lean/glossary/"
+              ><span data-ko>용어집</span><span data-en>Glossary</span></a>
+              <a
+                class="btn-secondary"
+                href="https://github.com/Maokami/ctic-lean"
+                data-href-ko="https://github.com/Maokami/ctic-lean"
+                data-href-en="https://github.com/Maokami/ctic-lean"
+              ><span data-ko>GitHub ↗</span><span data-en>GitHub ↗</span></a>
+              <a
+                class="btn-secondary"
+                href="#shelf-ctic-lean"
+                data-open-pdf-shelf="ctic-lean"
+              ><span data-ko>PDF (1) ↓</span><span data-en>PDFs (1) ↓</span></a>
+            </div>
+          </article>
+          <article
+            class="book-card"
+            id="book-lean4-dependent-types"
+            data-book-card="lean4-dependent-types"
+            data-default-order="5"
+          >
+            <div>
+              <div class="card-meta-row">
+                <div class="card-badges">
+                  <span class="pill pill--step" data-card-step hidden>STEP 1</span>
+                  <span class="pill pill--code">DT-LEAN4</span>
+                  <span class="pill pill--lang">KO · EN</span>
+                  <span class="pill pill--pdf">10 A4 PDFs</span>
+                </div>
+                <a
+                  class="release-badge"
+                  href="https://github.com/Maokami/lean4-dependent-types/commit/7cbcf46c5050041ba08199755e888d1e1b23cbc7"
+                  data-release-url="https://maokami.github.io/lean4-dependent-types/release.json"
+                  data-repo-url="https://github.com/Maokami/lean4-dependent-types"
+                  data-release-state="snapshot"
+                  title="Deployed revision (lean4-dependent-types)"
+                >
+                  <span class="release-dot" data-release-dot></span>
+                  <span>rev</span>
+                  <code data-release-sha>7cbcf46</code>
+                </a>
+              </div>
+
+              <h3 class="card-title">
+                <a
+                  href="https://maokami.github.io/lean4-dependent-types/ko/"
+                  data-href-ko="https://maokami.github.io/lean4-dependent-types/ko/"
+                  data-href-en="https://maokami.github.io/lean4-dependent-types/"
+                ><span data-ko>만들며 배우는 의존 타입</span><span data-en>Dependent Types in Lean 4 (By Construction)</span></a>
+              </h3>
+              <p class="card-subtitle"><span data-ko>Martin-Löf 의존 타입 이론, Π/Σ·Id-J, NbE 정규화, 양방향 타입 검사기, 합류성과 커널 안전성</span><span data-en>Martin-Löf Dependent Type Theory, Π/Σ, Id-J, NbE, Bidirectional Checking, Confluence &amp; Kernel Safety</span></p>
+              <p class="card-stats-line"><span data-ko>4부 11장 + 워크북 44개 · 한/영 대역 · A4 PDF 10권</span><span data-en>4 Parts · 11 Chapters + 44 Interactive Workbooks · EN &amp; KO · 10 A4 PDFs</span></p>
+              <p class="card-summary"><span data-ko>단순 타입 언어의 논리 관계 정규화(1부)에서 출발해 Π·Σ·정체성 타입 Id-J와 계층적 우주(2부), 평가에 의한 정규화(NbE) 기반의 검증된 양방향 타입 검사기(3부), 색인 귀납 가족과 병렬 환원 합류성·실행 안전성(4부)을 Lean 4 안에서 직접 구현하고 증명합니다.</span><span data-en>Constructs a verified dependent type checker from the ground up in Lean 4: normalization by logical relations (Part 1), Π/Σ/Id-J and universes (Part 2), NbE-powered bidirectional checking and soundness (Part 3), and indexed inductives, confluence, and execution safety (Part 4).</span></p>
+              <ul class="card-highlights">
+              <li><span data-ko>11개 전 장마다 연습(Exercise) + 과제(Homework) 한·영 인터랙티브 Lean 워크북 총 44개 제공</span><span data-en>44 interactive Lean 4 workbooks (Exercise &amp; Homework sheets in both EN and KO across all 11 chapters)</span></li>
+              <li><span data-ko>검사기 구현과 메타이론 건전성 증명이 단일 Lean 4 코드베이스에서 1:1로 맞물림</span><span data-en>Implementation and metatheoretic soundness proofs interlock module-by-module in Lean 4</span></li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a
+                class="btn-primary"
+                href="https://maokami.github.io/lean4-dependent-types/ko/"
+                data-href-ko="https://maokami.github.io/lean4-dependent-types/ko/"
+                data-href-en="https://maokami.github.io/lean4-dependent-types/"
+              ><span data-ko>웹 교재 읽기 →</span><span data-en>Read Online →</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/lean4-dependent-types/lean/ko/"
+                data-href-ko="https://maokami.github.io/lean4-dependent-types/lean/ko/"
+                data-href-en="https://maokami.github.io/lean4-dependent-types/lean/"
+              ><span data-ko>Lean 4 소스</span><span data-en>Lean 4 Sources</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/lean4-dependent-types/ko/glossary/"
+                data-href-ko="https://maokami.github.io/lean4-dependent-types/ko/glossary/"
+                data-href-en="https://maokami.github.io/lean4-dependent-types/glossary/"
+              ><span data-ko>영한 용어집</span><span data-en>Glossary</span></a>
+              <a
+                class="btn-secondary"
+                href="https://github.com/Maokami/lean4-dependent-types"
+                data-href-ko="https://github.com/Maokami/lean4-dependent-types"
+                data-href-en="https://github.com/Maokami/lean4-dependent-types"
+              ><span data-ko>GitHub ↗</span><span data-en>GitHub ↗</span></a>
+              <a
+                class="btn-secondary"
+                href="#shelf-lean4-dependent-types"
+                data-open-pdf-shelf="lean4-dependent-types"
+              ><span data-ko>PDF (10) ↓</span><span data-en>PDFs (10) ↓</span></a>
+            </div>
+          </article>
+          <article
+            class="book-card"
+            id="book-lean4-compiler-verification"
+            data-book-card="lean4-compiler-verification"
+            data-default-order="6"
+          >
+            <div>
+              <div class="card-meta-row">
+                <div class="card-badges">
+                  <span class="pill pill--step" data-card-step hidden>STEP 1</span>
+                  <span class="pill pill--code">CV-LEAN4</span>
+                  <span class="pill pill--lang">KO · EN</span>
+                  <span class="pill pill--pdf">8 A4 PDFs</span>
+                </div>
+                <a
+                  class="release-badge"
+                  href="https://github.com/Maokami/lean4-compiler-verification/commit/b481fffe80fdf79c0f3dd7e42e98658d682ef443"
+                  data-release-url="https://maokami.github.io/lean4-compiler-verification/release.json"
+                  data-repo-url="https://github.com/Maokami/lean4-compiler-verification"
+                  data-release-state="snapshot"
+                  title="Deployed revision (lean4-compiler-verification)"
+                >
+                  <span class="release-dot" data-release-dot></span>
+                  <span>rev</span>
+                  <code data-release-sha>b481fff</code>
+                </a>
+              </div>
+
+              <h3 class="card-title">
+                <a
+                  href="https://maokami.github.io/lean4-compiler-verification/ko/"
+                  data-href-ko="https://maokami.github.io/lean4-compiler-verification/ko/"
+                  data-href-en="https://maokami.github.io/lean4-compiler-verification/"
+                ><span data-ko>Lean 4와 컴파일러 검증</span><span data-en>Compiler Verification in Lean 4</span></a>
+              </h3>
+              <p class="card-subtitle"><span data-ko>원천 평가기·대수적 최적화기부터 스택 기계 코드 생성, 모양 안전성, 전방·후방 시뮬레이션까지</span><span data-en>End-to-End Verified Compiler Pipeline from Source Evaluator &amp; Optimizer to Stack Machine &amp; Simulation</span></p>
+              <p class="card-stats-line"><span data-ko>3부 11장 (0–10장) · 67개 실습 · 한/영 대역 · A4 PDF 8권</span><span data-en>3 Parts · 11 Chapters (Ch 00–10) · 67 Exercises · EN &amp; KO · 8 A4 PDFs</span></p>
+              <p class="card-summary"><span data-ko>오류가 있는 텐서·행렬 식 언어를 대상으로 큰걸음 규칙 귀납과 대수적 최적화기 정확성(1부), 스택 기계 평탄화와 코드 생성 불변식(2부), 정적 모양 검사 안전성과 작은걸음 전방·후방 시뮬레이션 사슬(3부)을 끝까지 기계 검증합니다.</span><span data-en>Builds and proves a complete matrix-expression compiler in Lean 4: left-to-right error semantics and verified algebraic optimization (Part 1), stack-machine flattening and codegen invariants (Part 2), and shape safety with forward/backward small-step simulation (Part 3).</span></p>
+              <ul class="card-highlights">
+              <li><span data-ko>Lean 4 입문 도구 상자(0장)와 다운로드 가능한 67개 실습 프로젝트(practice.zip) 포함</span><span data-en>Starts with a zero-prerequisite Chapter 0 Lean 4 toolkit plus 67 downloadable practice sheets</span></li>
+              <li><span data-ko>정상 값 보존뿐 아니라 첫 동적 오류 보존까지 끝에서 끝(end-to-end) 정리 사슬로 연결</span><span data-en>Proves preservation of both normal values and exact first runtime errors end to end</span></li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a
+                class="btn-primary"
+                href="https://maokami.github.io/lean4-compiler-verification/ko/"
+                data-href-ko="https://maokami.github.io/lean4-compiler-verification/ko/"
+                data-href-en="https://maokami.github.io/lean4-compiler-verification/"
+              ><span data-ko>웹 교재 읽기 →</span><span data-en>Read Online →</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/lean4-compiler-verification/ko/practice/"
+                data-href-ko="https://maokami.github.io/lean4-compiler-verification/ko/practice/"
+                data-href-en="https://maokami.github.io/lean4-compiler-verification/practice/"
+              ><span data-ko>실습 파일</span><span data-en>Practice Files</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/lean4-compiler-verification/lean/"
+                data-href-ko="https://maokami.github.io/lean4-compiler-verification/lean/"
+                data-href-en="https://maokami.github.io/lean4-compiler-verification/lean/"
+              ><span data-ko>Lean 4 소스</span><span data-en>Lean 4 Sources</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/lean4-compiler-verification/ko/glossary/"
+                data-href-ko="https://maokami.github.io/lean4-compiler-verification/ko/glossary/"
+                data-href-en="https://maokami.github.io/lean4-compiler-verification/glossary/"
+              ><span data-ko>영한 용어집</span><span data-en>Glossary</span></a>
+              <a
+                class="btn-secondary"
+                href="#shelf-lean4-compiler-verification"
+                data-open-pdf-shelf="lean4-compiler-verification"
+              ><span data-ko>PDF (8) ↓</span><span data-en>PDFs (8) ↓</span></a>
+            </div>
+          </article>
+          <article
+            class="book-card"
+            id="book-vliw-compiler-book"
+            data-book-card="vliw-compiler-book"
+            data-default-order="7"
+          >
+            <div>
+              <div class="card-meta-row">
+                <div class="card-badges">
+                  <span class="pill pill--step" data-card-step hidden>STEP 1</span>
+                  <span class="pill pill--code">VLIW-ARCH</span>
+                  <span class="pill pill--lang">KO</span>
+                  <span class="pill pill--pdf">7 A4 PDFs</span>
+                </div>
+                <a
+                  class="release-badge"
+                  href="https://github.com/Maokami/vliw-compiler-book/commit/84f8184725b76232f6a0b2bf8dd6a3017dff74d9"
+                  data-release-url="https://maokami.github.io/vliw-compiler-book/release.json"
+                  data-repo-url="https://github.com/Maokami/vliw-compiler-book"
+                  data-release-state="snapshot"
+                  title="Deployed revision (vliw-compiler-book)"
+                >
+                  <span class="release-dot" data-release-dot></span>
+                  <span>rev</span>
+                  <code data-release-sha>84f8184</code>
+                </a>
+              </div>
+
+              <h3 class="card-title">
+                <a
+                  href="https://maokami.github.io/vliw-compiler-book/"
+                  data-href-ko="https://maokami.github.io/vliw-compiler-book/"
+                  data-href-en="https://maokami.github.io/vliw-compiler-book/"
+                ><span data-ko>VLIW 및 가속기 컴파일러 아키텍처</span><span data-en>VLIW &amp; Accelerator Compiler Architecture</span></a>
+              </h3>
+              <p class="card-subtitle"><span data-ko>예약표·리스트/모듈로 스케줄링·트레이스/하이퍼블록·클러스터·텐서 타일 파이프라인과 컴파일러 신뢰성</span><span data-en>List &amp; Modulo Scheduling, Trace/Hyperblock Regions, Clustered VLIW, Tensor/Tile Lowering &amp; Compiler Trust</span></p>
+              <p class="card-stats-line"><span data-ko>5부 15장 + 부록 A·B · 인터랙티브 사이클 위젯 · 한국어 · A4 PDF 7권</span><span data-en>5 Parts · 15 Chapters + Appendices A &amp; B · Cycle-Accurate Widgets · KO · 7 A4 PDFs</span></p>
+              <p class="card-summary"><span data-ko>하드웨어와 컴파일러 사이의 사이클 단위 계약(1부)에서 출발해 의존성 그래프·리스트/모듈로 스케줄링·레지스터 수명(2부), 분기 영역·클러스터·ISA(3부), AI 가속기 타일 더블 버퍼링과 비동기 큐(4부), 번역 검증(translation validation)과 공개 컴파일러 분석(5부)까지 다룹니다.</span><span data-en>Bridges hardware contracts and modern AI/DSP backend engineering: reservation tables (Part 1), dependence graphs, list/modulo scheduling, and register pressure (Part 2), hyperblocks and clustered VLIW (Part 3), async tile pipelines (Part 4), and schedule verification (Part 5).</span></p>
+              <ul class="card-highlights">
+              <li><span data-ko>브라우저에서 지연·이슈 폭·버퍼 개수를 직접 조작하는 사이클 정확도 인터랙티브 스케줄러 내장</span><span data-en>Interactive cycle-accurate browser widgets for reservation tables, modulo II, and tile double-buffering</span></li>
+              <li><span data-ko>C 커널에서 Hexagon VLIW 패킷까지 끝까지 따라가는 부록 A·B 및 한 장 요약 시트 수록</span><span data-en>End-to-end C-to-Hexagon packet walkthroughs (Appendices A &amp; B) plus a 1-page architecture cheatsheet</span></li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <a
+                class="btn-primary"
+                href="https://maokami.github.io/vliw-compiler-book/"
+                data-href-ko="https://maokami.github.io/vliw-compiler-book/"
+                data-href-en="https://maokami.github.io/vliw-compiler-book/"
+              ><span data-ko>웹 교재 읽기 →</span><span data-en>Read Online (KO) →</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/vliw-compiler-book/course/cheatsheet.html"
+                data-href-ko="https://maokami.github.io/vliw-compiler-book/course/cheatsheet.html"
+                data-href-en="https://maokami.github.io/vliw-compiler-book/course/cheatsheet.html"
+              ><span data-ko>한 장 요약</span><span data-en>Cheatsheet</span></a>
+              <a
+                class="btn-secondary"
+                href="https://maokami.github.io/vliw-compiler-book/course/glossary.html"
+                data-href-ko="https://maokami.github.io/vliw-compiler-book/course/glossary.html"
+                data-href-en="https://maokami.github.io/vliw-compiler-book/course/glossary.html"
+              ><span data-ko>용어집</span><span data-en>Glossary</span></a>
+              <a
+                class="btn-secondary"
+                href="https://github.com/Maokami/vliw-compiler-book"
+                data-href-ko="https://github.com/Maokami/vliw-compiler-book"
+                data-href-en="https://github.com/Maokami/vliw-compiler-book"
+              ><span data-ko>GitHub ↗</span><span data-en>GitHub ↗</span></a>
+              <a
+                class="btn-secondary"
+                href="#shelf-vliw-compiler-book"
+                data-open-pdf-shelf="vliw-compiler-book"
+              ><span data-ko>PDF (7) ↓</span><span data-en>PDFs (7) ↓</span></a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <!-- Complete 45-Volume A4 PDF Bookshelf -->
+    <section id="pdf-bookshelf" class="portal-section" aria-labelledby="pdf-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Print Editions · 45 Volumes</span>
+          <h2 id="pdf-heading" class="section-title">
+            <span data-ko>전 시리즈 45권 A4 조판 PDF 서가</span><span data-en>Complete 45-Volume A4 PDF Bookshelf</span>
+          </h2>
+          <p class="section-desc">
+            <span data-ko>Chromium 2-Pass 페이지 측정과 북마크 개요(Outline)가 적용된 최신 릴리스 A4 PDF 45권을 언어별·분책별로 내려받을 수 있습니다.</span><span data-en>Download all 45 two-pass A4 typeset PDF volumes—complete books, individual parts, and appendices—with full PDF outlines and clickable cross-references.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="pdf-controls-bar">
+        <div class="pdf-filter-groups">
+          <div class="segmented-control" role="group" aria-label="Filter PDFs by language">
+            <button type="button" class="is-active" data-pdf-lang-filter="all" aria-pressed="true"><span data-ko>전체 (45)</span><span data-en>All (45)</span></button>
+            <button type="button" data-pdf-lang-filter="ko" aria-pressed="false"><span data-ko>한국어 (27)</span><span data-en>Korean (27)</span></button>
+            <button type="button" data-pdf-lang-filter="en" aria-pressed="false">English (18)</button>
+          </div>
+
+          <div class="segmented-control" role="group" aria-label="Filter PDFs by volume kind">
+            <button type="button" class="is-active" data-pdf-vol-filter="all" aria-pressed="true"><span data-ko>합본 + 분책</span><span data-en>All Volumes</span></button>
+            <button type="button" data-pdf-vol-filter="full" aria-pressed="false"><span data-ko>전체 합본 (11)</span><span data-en>Full Books (11)</span></button>
+            <button type="button" data-pdf-vol-filter="part" aria-pressed="false"><span data-ko>부별 분책·부록 (34)</span><span data-en>Parts &amp; Appendices (34)</span></button>
+          </div>
+        </div>
+
+        <div class="pdf-drawer-actions">
+          <span id="pdf-visible-total"><span data-ko>45권 표시 중 (전체 45권)</span><span data-en>Showing 45 of 45 A4 PDFs</span></span>
+          <button type="button" id="pdf-expand-all" class="link-reset-btn"><span data-ko>모두 펼치기</span><span data-en>Expand All</span></button>
+          <button type="button" id="pdf-collapse-all" class="link-reset-btn"><span data-ko>모두 접기</span><span data-en>Collapse All</span></button>
+        </div>
+      </div>
+
+      <div id="pdf-shelves-container">
+        <details
+            class="reading-detail"
+            id="shelf-programming-languages"
+            data-pdf-shelf="programming-languages"
+            open
+          >
+            <summary>
+              <span class="shelf-summary-left">
+                <span class="shelf-caret" aria-hidden="true"></span>
+                <span class="pill pill--code">PL-CORE</span>
+                <span><span data-ko>프로그래밍 언어 이론</span><span data-en>Programming Languages</span></span>
+              </span>
+              <span class="pill pill--pdf" data-shelf-count>10 PDFs</span>
+            </summary>
+            <ul class="pdf-list">
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="full"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>전체 합본 (한국어판)</span><span data-en>Complete Book (Korean Edition)</span></span>
+                    <code class="pdf-filename">pl-book-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>표지 · 차례 · 1–3부(1–37장) · 부록 A(A.1–A.7) · 참조 카드</span><span data-en>Full Book: Parts 1–3, Appendix A &amp; Reference Cards</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/programming-languages/releases/download/pdf-latest/pl-book-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="full"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>전체 합본 (영문판)</span><span data-en>Complete Book (English Edition)</span></span>
+                    <code class="pdf-filename">pl-book-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Full Book · Parts 1–3 (Sessions 1–37) · Appendix A · Cards</span><span data-en>Full Book: Parts 1–3 (Sessions 1–37), Appendix A &amp; Cards</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/programming-languages/releases/download/pdf-latest/pl-book-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제1부 · IMP와 세 가지 의미론</span><span data-en>Part 1 · IMP and Three Semantics (KO)</span></span>
+                    <code class="pdf-filename">pl-part1-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>1–13장 · 실행·표시·Hoare 공리적 의미론과 동치</span><span data-en>Chapters 1–13 · Operational, Denotational &amp; Hoare Semantics</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/programming-languages/releases/download/pdf-latest/pl-part1-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part 1 · IMP and Three Semantics (영문)</span><span data-en>Part 1 · IMP and Three Semantics (EN)</span></span>
+                    <code class="pdf-filename">pl-part1-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Sessions 1–13 · IMP Language Card 포함</span><span data-en>Sessions 1–13 + IMP Language Card</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/programming-languages/releases/download/pdf-latest/pl-part1-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제2부 · 함수와 타입</span><span data-en>Part 2 · Functions and Types (KO)</span></span>
+                    <code class="pdf-filename">pl-part2-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>14–29장 · λ-계산, STLC, 다형성, 서브타이핑, 참조와 예외</span><span data-en>Chapters 14–29 · Lambda Calculus, STLC, Subtyping &amp; Effects</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/programming-languages/releases/download/pdf-latest/pl-part2-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part 2 · Functions and Types (영문)</span><span data-en>Part 2 · Functions and Types (EN)</span></span>
+                    <code class="pdf-filename">pl-part2-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Sessions 14–29 · Lambda Language Card 포함</span><span data-en>Sessions 14–29 + Lambda Language Card</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/programming-languages/releases/download/pdf-latest/pl-part2-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제3부 · 논리 관계와 PCF</span><span data-en>Part 3 · Logical Relations and PCF (KO)</span></span>
+                    <code class="pdf-filename">pl-part3-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>30–37장 · 정규화, 표현 독립성, 도메인, PCF 적절성·완전 추상화</span><span data-en>Chapters 30–37 · Logical Relations, Domains &amp; PCF Adequacy</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/programming-languages/releases/download/pdf-latest/pl-part3-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part 3 · Logical Relations and PCF (영문)</span><span data-en>Part 3 · Logical Relations and PCF (EN)</span></span>
+                    <code class="pdf-filename">pl-part3-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Sessions 30–37 · Logical Relations &amp; PCF</span><span data-en>Sessions 30–37 · Logical Relations &amp; PCF</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/programming-languages/releases/download/pdf-latest/pl-part3-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="appendix"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>부록 A · IMP 컴파일러와 정적 분석</span><span data-en>Appendix A · IMP Compiler &amp; Static Analysis (KO)</span></span>
+                    <code class="pdf-filename">pl-appendix-a-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>부록 A.1–A.7 · 스택 기계 컴파일러 검증 및 요약 해석</span><span data-en>Appendix A.1–A.7 + Stack Machine Card</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/programming-languages/releases/download/pdf-latest/pl-appendix-a-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="appendix"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Appendix A · IMP Compiler &amp; Static Analysis (영문)</span><span data-en>Appendix A · IMP Compiler &amp; Static Analysis (EN)</span></span>
+                    <code class="pdf-filename">pl-appendix-a-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Appendix A.1–A.7 · Stack Machine Card 포함</span><span data-en>Appendix A.1–A.7 + Stack Machine Card</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/programming-languages/releases/download/pdf-latest/pl-appendix-a-en.pdf">A4 PDF ↓</a>
+              </li>
+            </ul>
+          </details>
+          <details
+            class="reading-detail"
+            id="shelf-pl-deep-book"
+            data-pdf-shelf="pl-deep-book"
+            open
+          >
+            <summary>
+              <span class="shelf-summary-left">
+                <span class="shelf-caret" aria-hidden="true"></span>
+                <span class="pill pill--code">PL-DEEP</span>
+                <span><span data-ko>프로그램을 읽는 수학 (PL Deep Book)</span><span data-en>The Mathematics of Reading Programs (PL Deep Book)</span></span>
+              </span>
+              <span class="pill pill--pdf" data-shelf-count>8 PDFs</span>
+            </summary>
+            <ul class="pdf-list">
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="full"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>전체 합본 (한국어판)</span><span data-en>Complete Book (Korean Edition)</span></span>
+                    <code class="pdf-filename">deep-book-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Part I–III 전 43장 (W01–W08, M2–M8, TB-1–TB-6)</span><span data-en>Complete Parts I–III (All 43 Core Chapters)</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/pl-deep-book/releases/download/pdf-latest/deep-book-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="full"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>전체 합본 (영문판)</span><span data-en>Complete Book (English Edition)</span></span>
+                    <code class="pdf-filename">deep-book-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Complete Parts I–III (W01–W08, M2–M8, TB-1–TB-6)</span><span data-en>Complete Parts I–III (All 43 Core Chapters)</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/pl-deep-book/releases/download/pdf-latest/deep-book-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>Part I · 증명의 기초와 귀납 구조</span><span data-en>Part I · Foundations of Proof &amp; Induction (KO)</span></span>
+                    <code class="pdf-filename">deep-book-part1-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>W01–W08 (8개 장) · 자연연역, 커리–하워드, 1차 논리, 결정 불가능성</span><span data-en>W01–W08 · Logic, Curry–Howard &amp; Computability</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/pl-deep-book/releases/download/pdf-latest/deep-book-part1-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part I · Foundations of Proof &amp; Inductive Structure (영문)</span><span data-en>Part I · Foundations of Proof &amp; Inductive Structure (EN)</span></span>
+                    <code class="pdf-filename">deep-book-part1-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>W01–W08 · Natural Deduction, Curry–Howard &amp; Undecidability</span><span data-en>W01–W08 · Natural Deduction, Curry–Howard &amp; Undecidability</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/pl-deep-book/releases/download/pdf-latest/deep-book-part1-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>Part II · 핵심 프로그래밍 언어 이론</span><span data-en>Part II · Core Programming Language Theory (KO)</span></span>
+                    <code class="pdf-filename">deep-book-part2-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>M2–M8 (29개 장) · System F, 논리 관계, 의존 커널, 도메인, 분리 논리, 세션 타입</span><span data-en>M2–M8 (29 Chapters) · Types, Logical Relations, Domains &amp; Separation Logic</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/pl-deep-book/releases/download/pdf-latest/deep-book-part2-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part II · Core Programming Language Theory (영문)</span><span data-en>Part II · Core Programming Language Theory (EN)</span></span>
+                    <code class="pdf-filename">deep-book-part2-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>M2–M8 (29 Chapters) · System F, Logical Relations, Domains, Separation Logic</span><span data-en>M2–M8 (29 Chapters) · System F, Logical Relations, Domains &amp; Separation Logic</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/pl-deep-book/releases/download/pdf-latest/deep-book-part2-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>Part III · 심화 연구 트랙</span><span data-en>Part III · Advanced Semantics &amp; Verified Compiler Track (KO)</span></span>
+                    <code class="pdf-filename">deep-book-part3-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>TB-1–TB-6 (6개 장) · 동시성·약한 메모리 모형·다단계 검증 컴파일러</span><span data-en>TB-1–TB-6 · Weak Memory &amp; Multi-Pass Verified Compilation</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/pl-deep-book/releases/download/pdf-latest/deep-book-part3-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part III · Advanced Semantics &amp; Verified Compiler Track (영문)</span><span data-en>Part III · Advanced Semantics &amp; Verified Compiler Track (EN)</span></span>
+                    <code class="pdf-filename">deep-book-part3-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>TB-1–TB-6 · Concurrency, Weak Memory &amp; Verified Compilers</span><span data-en>TB-1–TB-6 · Concurrency, Weak Memory &amp; Verified Compilers</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/pl-deep-book/releases/download/pdf-latest/deep-book-part3-en.pdf">A4 PDF ↓</a>
+              </li>
+            </ul>
+          </details>
+          <details
+            class="reading-detail"
+            id="shelf-ctic-lean-pl"
+            data-pdf-shelf="ctic-lean-pl"
+            open
+          >
+            <summary>
+              <span class="shelf-summary-left">
+                <span class="shelf-caret" aria-hidden="true"></span>
+                <span class="pill pill--code">CTiC-PL</span>
+                <span><span data-ko>프로그래밍 언어의 수학</span><span data-en>Mathematics of Programming Languages</span></span>
+              </span>
+              <span class="pill pill--pdf" data-shelf-count>1 PDF</span>
+            </summary>
+            <ul class="pdf-list">
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="full"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>전체 합본 · 프로그래밍 언어의 수학</span><span data-en>Complete Book · Mathematics of Programming Languages (KO)</span></span>
+                    <code class="pdf-filename">ctic-pl-book-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>준비 장 · 1장(§1.1–1.7) · PL 연결 A(A.1–A.3) · 용어집</span><span data-en>Preliminaries, Ch 1 (§1.1–1.7), PL Interlude A &amp; Glossary</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://maokami.github.io/ctic-lean/print/ctic-pl-book-ko.pdf">A4 PDF ↓</a>
+              </li>
+            </ul>
+          </details>
+          <details
+            class="reading-detail"
+            id="shelf-ctic-lean"
+            data-pdf-shelf="ctic-lean"
+            open
+          >
+            <summary>
+              <span class="shelf-summary-left">
+                <span class="shelf-caret" aria-hidden="true"></span>
+                <span class="pill pill--code">CTiC</span>
+                <span><span data-ko>맥락 속의 범주론</span><span data-en>Category Theory in Context (Lean 4 Companion)</span></span>
+              </span>
+              <span class="pill pill--pdf" data-shelf-count>1 PDF</span>
+            </summary>
+            <ul class="pdf-list">
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="full"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>전체 합본 · 맥락 속의 범주론</span><span data-en>Complete Book · Category Theory in Context (KO)</span></span>
+                    <code class="pdf-filename">ctic-book-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Lean 입문 · 1장(§1.1–1.7) · 용어집 · 참고문헌</span><span data-en>Reading Lean, Ch 1 (§1.1–1.7), Glossary &amp; Bibliography</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://maokami.github.io/ctic-lean/print/ctic-book-ko.pdf">A4 PDF ↓</a>
+              </li>
+            </ul>
+          </details>
+          <details
+            class="reading-detail"
+            id="shelf-lean4-dependent-types"
+            data-pdf-shelf="lean4-dependent-types"
+            open
+          >
+            <summary>
+              <span class="shelf-summary-left">
+                <span class="shelf-caret" aria-hidden="true"></span>
+                <span class="pill pill--code">DT-LEAN4</span>
+                <span><span data-ko>만들며 배우는 의존 타입</span><span data-en>Dependent Types in Lean 4 (By Construction)</span></span>
+              </span>
+              <span class="pill pill--pdf" data-shelf-count>10 PDFs</span>
+            </summary>
+            <ul class="pdf-list">
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="full"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>전체 합본 (한국어판)</span><span data-en>Complete Book (Korean Edition)</span></span>
+                    <code class="pdf-filename">dt-book-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>1–4부 전 11장 · 영한 용어집 · 출처와 라이선스</span><span data-en>Full Book: Parts 1–4 (Chapters 1–11), Glossary &amp; Sources</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-dependent-types/releases/download/pdf-latest/dt-book-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="full"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>전체 합본 (영문판)</span><span data-en>Complete Book (English Edition)</span></span>
+                    <code class="pdf-filename">dt-book-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Full Book · Parts 1–4 (Chapters 1–11) · Glossary &amp; Sources</span><span data-en>Full Book: Parts 1–4 (Chapters 1–11), Glossary &amp; Sources</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-dependent-types/releases/download/pdf-latest/dt-book-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제1부 · 실행과 타입</span><span data-en>Part 1 · Execution and Types (KO)</span></span>
+                    <code class="pdf-filename">dt-part1-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>1–3장 · 단순 언어, 타입 안전성, 논리 관계 정규화</span><span data-en>Chapters 1–3 · Simple Language, Safety &amp; Normalization</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-dependent-types/releases/download/pdf-latest/dt-part1-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part 1 · Execution and Types (영문)</span><span data-en>Part 1 · Execution and Types (EN)</span></span>
+                    <code class="pdf-filename">dt-part1-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Chapters 1–3 · Execution, Type Safety &amp; Normalization</span><span data-en>Chapters 1–3 · Execution, Type Safety &amp; Normalization</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-dependent-types/releases/download/pdf-latest/dt-part1-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제2부 · 값에 의존하는 타입</span><span data-en>Part 2 · Types That Depend on Values (KO)</span></span>
+                    <code class="pdf-filename">dt-part2-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>4–7장 · Π/Σ, 다형성, 정체성 타입 Id-J, 우주 계층</span><span data-en>Chapters 4–7 · Π/Σ Types, Polymorphism, Id-J &amp; Universes</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-dependent-types/releases/download/pdf-latest/dt-part2-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part 2 · Types That Depend on Values (영문)</span><span data-en>Part 2 · Types That Depend on Values (EN)</span></span>
+                    <code class="pdf-filename">dt-part2-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Chapters 4–7 · Π/Σ, Polymorphism, Id-J &amp; Universes</span><span data-en>Chapters 4–7 · Π/Σ, Polymorphism, Id-J &amp; Universes</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-dependent-types/releases/download/pdf-latest/dt-part2-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제3부 · 검증된 양방향 타입 검사기</span><span data-en>Part 3 · A Verified Bidirectional Type Checker (KO)</span></span>
+                    <code class="pdf-filename">dt-part3-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>8–9장 · NbE 정규화와 양방향 타입 검사기 건전성 증명</span><span data-en>Chapters 8–9 · NbE &amp; Bidirectional Type Checker Soundness</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-dependent-types/releases/download/pdf-latest/dt-part3-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part 3 · A Type Checker (영문)</span><span data-en>Part 3 · A Type Checker (EN)</span></span>
+                    <code class="pdf-filename">dt-part3-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Chapters 8–9 · NbE &amp; Bidirectional Checker Soundness</span><span data-en>Chapters 8–9 · NbE &amp; Bidirectional Checker Soundness</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-dependent-types/releases/download/pdf-latest/dt-part3-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제4부 · 귀납과 안전성</span><span data-en>Part 4 · Induction and Safety (KO)</span></span>
+                    <code class="pdf-filename">dt-part4-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>10–11장 · 색인 귀납 가족, 병렬 환원 합류성, 커널 실행 안전성</span><span data-en>Chapters 10–11 · Indexed Inductives, Confluence &amp; Kernel Safety</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-dependent-types/releases/download/pdf-latest/dt-part4-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part 4 · Induction and Safety (영문)</span><span data-en>Part 4 · Induction and Safety (EN)</span></span>
+                    <code class="pdf-filename">dt-part4-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Chapters 10–11 · Indexed Inductives, Confluence &amp; Safety</span><span data-en>Chapters 10–11 · Indexed Inductives, Confluence &amp; Safety</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-dependent-types/releases/download/pdf-latest/dt-part4-en.pdf">A4 PDF ↓</a>
+              </li>
+            </ul>
+          </details>
+          <details
+            class="reading-detail"
+            id="shelf-lean4-compiler-verification"
+            data-pdf-shelf="lean4-compiler-verification"
+            open
+          >
+            <summary>
+              <span class="shelf-summary-left">
+                <span class="shelf-caret" aria-hidden="true"></span>
+                <span class="pill pill--code">CV-LEAN4</span>
+                <span><span data-ko>Lean 4와 컴파일러 검증</span><span data-en>Compiler Verification in Lean 4</span></span>
+              </span>
+              <span class="pill pill--pdf" data-shelf-count>8 PDFs</span>
+            </summary>
+            <ul class="pdf-list">
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="full"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>전체 합본 (한국어판)</span><span data-en>Complete Book (Korean Edition)</span></span>
+                    <code class="pdf-filename">cv-book-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>서문 · 0장 · 제1–3부(1–10장) · 영한 용어집</span><span data-en>Full Book: Preface, Ch 00–10 &amp; Glossary</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-compiler-verification/releases/download/pdf-latest/cv-book-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="full"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>전체 합본 (영문판)</span><span data-en>Complete Book (English Edition)</span></span>
+                    <code class="pdf-filename">cv-book-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Full Book · Preface, Chapters 0–10 &amp; Glossary</span><span data-en>Full Book: Preface, Chapters 0–10 &amp; Glossary</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-compiler-verification/releases/download/pdf-latest/cv-book-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제1부 · 식의 의미와 검증된 최적화기</span><span data-en>Part 1 · The Meaning of Expressions (KO)</span></span>
+                    <code class="pdf-filename">cv-part1-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>1–5장 · 행렬 식 평가, 첫 오류 의미론, 규칙 귀납, 대수적 최적화기</span><span data-en>Chapters 1–5 · Error Semantics, Rule Induction &amp; Optimizer</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-compiler-verification/releases/download/pdf-latest/cv-part1-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part 1 · The Meaning of Expressions (영문)</span><span data-en>Part 1 · The Meaning of Expressions (EN)</span></span>
+                    <code class="pdf-filename">cv-part1-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Chapters 1–5 · Big-Step Semantics &amp; Verified Optimizer</span><span data-en>Chapters 1–5 · Big-Step Semantics &amp; Verified Optimizer</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-compiler-verification/releases/download/pdf-latest/cv-part1-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제2부 · 기계로 옮기기</span><span data-en>Part 2 · Translating to a Machine (KO)</span></span>
+                    <code class="pdf-filename">cv-part2-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>6–7장 · 스택 기계 순차 실행과 평탄화 코드 생성 정확성</span><span data-en>Chapters 6–7 · Stack Machine &amp; Code Generation Correctness</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-compiler-verification/releases/download/pdf-latest/cv-part2-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part 2 · Translating to a Machine (영문)</span><span data-en>Part 2 · Translating to a Machine (EN)</span></span>
+                    <code class="pdf-filename">cv-part2-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Chapters 6–7 · Stack Machine &amp; Flattening Codegen</span><span data-en>Chapters 6–7 · Stack Machine &amp; Flattening Codegen</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-compiler-verification/releases/download/pdf-latest/cv-part2-en.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제3부 · 안전성과 시뮬레이션</span><span data-en>Part 3 · Safety and Simulation (KO)</span></span>
+                    <code class="pdf-filename">cv-part3-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>8–10장 · 정적 모양 검사, 작은걸음 기계 의미론, 전방·후방 시뮬레이션</span><span data-en>Chapters 8–10 · Shape Safety &amp; Forward/Backward Simulation</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-compiler-verification/releases/download/pdf-latest/cv-part3-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="en"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">EN</span>
+                    <span><span data-ko>Part 3 · Safety and Simulation (영문)</span><span data-en>Part 3 · Safety and Simulation (EN)</span></span>
+                    <code class="pdf-filename">cv-part3-en.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>Chapters 8–10 · Shape Checking &amp; Simulation Theorems</span><span data-en>Chapters 8–10 · Shape Checking &amp; Simulation Theorems</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/lean4-compiler-verification/releases/download/pdf-latest/cv-part3-en.pdf">A4 PDF ↓</a>
+              </li>
+            </ul>
+          </details>
+          <details
+            class="reading-detail"
+            id="shelf-vliw-compiler-book"
+            data-pdf-shelf="vliw-compiler-book"
+            open
+          >
+            <summary>
+              <span class="shelf-summary-left">
+                <span class="shelf-caret" aria-hidden="true"></span>
+                <span class="pill pill--code">VLIW-ARCH</span>
+                <span><span data-ko>VLIW 및 가속기 컴파일러 아키텍처</span><span data-en>VLIW &amp; Accelerator Compiler Architecture</span></span>
+              </span>
+              <span class="pill pill--pdf" data-shelf-count>7 PDFs</span>
+            </summary>
+            <ul class="pdf-list">
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="full"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>전체 합본 · VLIW 컴파일러 교재</span><span data-en>Complete Book · VLIW Compiler Architecture (KO)</span></span>
+                    <code class="pdf-filename">vliw-book-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>제1–5부(1–15장) · 부록 A·B · 한 장 요약 · 용어집 · 참고문헌</span><span data-en>Full Book: Parts 1–5 (Ch 1–15), Appendices A &amp; B, Cheatsheet &amp; Glossary</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/vliw-compiler-book/releases/download/pdf-latest/vliw-book-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제1부 · 기계와 계약</span><span data-en>Part 1 · The Machine &amp; Contract (KO)</span></span>
+                    <code class="pdf-filename">vliw-part1-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>1–3장 · ILP, 지연·점유·예약표, 하드웨어와 컴파일러의 계약</span><span data-en>Chapters 1–3 · ILP, Reservation Tables &amp; Hardware Contracts</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/vliw-compiler-book/releases/download/pdf-latest/vliw-part1-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제2부 · 블록과 루프 스케줄링</span><span data-en>Part 2 · Basic Blocks &amp; Loop Scheduling (KO)</span></span>
+                    <code class="pdf-filename">vliw-part2-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>4–7장 · 의존성 그래프, 리스트·모듈로 스케줄링, 레지스터 수명</span><span data-en>Chapters 4–7 · Dependence Graphs, List/Modulo Scheduling &amp; Registers</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/vliw-compiler-book/releases/download/pdf-latest/vliw-part2-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제3부 · 일반 VLIW 확장</span><span data-en>Part 3 · General VLIW Extensions (KO)</span></span>
+                    <code class="pdf-filename">vliw-part3-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>8–11장 · 트레이스/하이퍼블록, 루프 메모리 의존, 클러스터, ISA</span><span data-en>Chapters 8–11 · Regions, Loop Aliasing, Clusters &amp; ISA Support</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/vliw-compiler-book/releases/download/pdf-latest/vliw-part3-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제4부 · AI · 텐서 가속기</span><span data-en>Part 4 · AI &amp; Tensor Accelerators (KO)</span></span>
+                    <code class="pdf-filename">vliw-part4-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>12–13장 · 타일 파이프라인·더블 버퍼링, 비동기 DMA와 완료 플래그</span><span data-en>Chapters 12–13 · Tile Pipelines, Double Buffering &amp; Async Queues</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/vliw-compiler-book/releases/download/pdf-latest/vliw-part4-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="part"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>제5부 · 신뢰와 현재</span><span data-en>Part 5 · Compiler Trust &amp; State of the Art (KO)</span></span>
+                    <code class="pdf-filename">vliw-part5-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>14–15장 · 스케줄 번역 검증·최적성 탐색과 공개 구현/연구 지도</span><span data-en>Chapters 14–15 · Translation Validation, Optimality &amp; Open Compilers</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/vliw-compiler-book/releases/download/pdf-latest/vliw-part5-ko.pdf">A4 PDF ↓</a>
+              </li>
+              <li
+                class="pdf-row"
+                data-pdf-item
+                data-pdf-lang="ko"
+                data-pdf-kind="appendix"
+              >
+                <div class="pdf-row-info">
+                  <div class="pdf-row-title">
+                    <span class="pill pill--lang">KO</span>
+                    <span><span data-ko>부록 A·B · 종합 워크스루와 용어집</span><span data-en>Appendices A &amp; B · End-to-End Walkthroughs &amp; Glossary (KO)</span></span>
+                    <code class="pdf-filename">vliw-appendix-ko.pdf</code>
+                  </div>
+                  <div class="pdf-row-scope"><span data-ko>부록 A(C에서 패킷까지) · 부록 B(Hexagon 실습) · 한 장 요약 · 용어집</span><span data-en>Appendix A, Appendix B (Hexagon), Cheatsheet &amp; Glossary</span></div>
+                </div>
+                <a class="pdf-download-link" href="https://github.com/Maokami/vliw-compiler-book/releases/download/pdf-latest/vliw-appendix-ko.pdf">A4 PDF ↓</a>
+              </li>
+            </ul>
+          </details>
+      </div>
+    </section>
+
+    <!-- Footer & License Notice -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <p>
+            <span data-ko>교재 본문 및 도해: CC BY 4.0 · 형식화 코드 및 포털 도구: Apache-2.0 · 자체 호스팅 글꼴(Pretendard, JuliaMono): SIL OFL 1.1</span><span data-en>Editorial prose &amp; diagrams: CC BY 4.0 · Formalization code &amp; portal tooling: Apache-2.0 · Self-hosted fonts (Pretendard, JuliaMono): SIL OFL 1.1</span>
+          </p>
+          <p>
+            <span data-ko>과거 저장소 이름 변경 이전의 공유 링크(/pl-semantics-seminar/…)는 쿼리 문자열과 프래그먼트를 보존한 채 현행 《프로그래밍 언어 이론》 교재로 영구 전달됩니다.</span><span data-en>Historical seminar links under /pl-semantics-seminar/… are permanently preserved and forward query strings and fragments to Programming Languages.</span>
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="assets/THIRD-PARTY-NOTICES.txt"><span data-ko>제3자 라이선스 고지</span><span data-en>Third-Party Notices</span></a>
+          <a href="assets/series-index.json"><span data-ko>통합 색인 JSON</span><span data-en>Series Index JSON</span></a>
+          <a href="https://github.com/Maokami/maokami.github.io">GitHub (Portal)</a>
+          <a href="https://github.com/Maokami">github.com/Maokami</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Unified Cross-Series ⌘K / / Command Palette -->
+  <dialog id="command-palette" class="command-palette" aria-label="Cross-series command palette">
+    <div class="palette-shell">
+      <div class="palette-header">
+        <span class="palette-search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="palette-input"
+          class="palette-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="7권 전체 장·절, Lean 4 모듈, 용어집, 워크북, 45권 PDF 검색… (예: Kleene, NbE, 분리 논리, W04, 모듈로)"
+          aria-label="Search across all 7 textbooks"
+        >
+        <button type="button" id="palette-close" class="palette-close-btn">ESC</button>
+      </div>
+
+      <div class="palette-tabs" role="toolbar" aria-label="Filter search category">
+        <button type="button" class="palette-tab is-active" data-palette-cat="all" aria-pressed="true"><span data-ko>전체 (312)</span><span data-en>All (312)</span></button>
+        <button type="button" class="palette-tab" data-palette-cat="chapter" aria-pressed="false"><span data-ko>장·절 (183)</span><span data-en>Chapters (183)</span></button>
+        <button type="button" class="palette-tab" data-palette-cat="lean" aria-pressed="false"><span data-ko>Lean · 워크북 (73)</span><span data-en>Lean &amp; Workbooks (73)</span></button>
+        <button type="button" class="palette-tab" data-palette-cat="glossary" aria-pressed="false"><span data-ko>용어집·카드 (11)</span><span data-en>Glossaries (11)</span></button>
+        <button type="button" class="palette-tab" data-palette-cat="pdf" aria-pressed="false">A4 PDF (45)</button>
+      </div>
+
+      <div id="palette-meta" class="palette-meta"></div>
+      <div id="palette-results" class="palette-results" role="listbox" aria-label="Search results"></div>
+
+      <div class="palette-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-ko>이동</span><span data-en>Navigate</span> · <kbd>Enter</kbd> <span data-ko>열기</span><span data-en>Open</span> · <kbd>Esc</kbd> <span data-ko>닫기</span><span data-en>Close</span></span>
+        <span><span data-ko>현재 선택된 언어 판본(한국어/EN)으로 자동 연결</span><span data-en>Opens in active KO / EN edition</span></span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/portal.js" defer></script>
+</body>
+</html>
