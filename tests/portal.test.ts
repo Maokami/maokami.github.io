@@ -6,6 +6,11 @@ import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { validateCommittedIndex } from '../ts/build-index.ts';
+import {
+  initSeriesPortal,
+  loadSeriesIndex,
+  type IndexLoaderState,
+} from '../ts/portal.ts';
 import { renderPortalHtml } from '../ts/render-html.ts';
 import { highlightQuery, searchSeriesEntries } from '../ts/search-engine.ts';
 import {
@@ -360,5 +365,221 @@ describe('OpenCourseWare 7-Book Series Hub Verification', () => {
       highlightQuery('A.3 Kleene Fixed Point <script>', ['kleene']),
       'A.3 <mark class="palette-hit">Kleene</mark> Fixed Point &lt;script&gt;',
     );
+  });
+
+  test('clears failed series-index fetch promise, renders retryable error state, and recovers on Retry or reopen', async () => {
+    const committedPayload = validateCommittedIndex();
+
+    // Part A: Direct loadSeriesIndex state machine check (500 + network error -> recovery)
+    const loaderState: IndexLoaderState = {
+      indexPayload: null,
+      indexLoading: null,
+      indexError: false,
+    };
+    let attempts = 0;
+    const fakeFetch = async (): Promise<{ ok: boolean; json(): Promise<unknown> }> => {
+      attempts += 1;
+      if (attempts === 1) {
+        return { ok: false, json: async () => ({}) };
+      }
+      if (attempts === 2) {
+        throw new Error('Temporary offline failure');
+      }
+      return { ok: true, json: async () => committedPayload };
+    };
+
+    const res1 = await loadSeriesIndex(loaderState, fakeFetch);
+    assert.equal(res1, null);
+    assert.equal(loaderState.indexLoading, null, 'indexLoading must reset to null after HTTP 500');
+    assert.equal(loaderState.indexError, true);
+
+    const res2 = await loadSeriesIndex(loaderState, fakeFetch);
+    assert.equal(res2, null);
+    assert.equal(loaderState.indexLoading, null, 'indexLoading must reset to null after rejection');
+    assert.equal(loaderState.indexError, true);
+
+    const res3 = await loadSeriesIndex(loaderState, fakeFetch);
+    assert.ok(res3 && res3.entries.length === committedPayload.entries.length);
+    assert.equal(loaderState.indexLoading, null);
+    assert.equal(loaderState.indexError, false);
+    assert.equal(attempts, 3);
+
+    // Part B: Full initSeriesPortal() command-palette DOM runtime check (Retry button & reopen)
+    type Listener = (ev?: unknown) => void;
+    class MockEl {
+      tagName: string;
+      attrs = new Map<string, string>();
+      listeners = new Map<string, Listener[]>();
+      children: MockEl[] = [];
+      textContent = '';
+      value = '';
+      open = false;
+      hidden = false;
+      placeholder = '';
+      href = '';
+      style: Record<string, string> = {};
+      private html = '';
+      private retryBtn: MockEl | null = null;
+      classList = {
+        classes: new Set<string>(),
+        toggle: (cls: string, force?: boolean): boolean => {
+          const next = force !== undefined ? force : !this.classList.classes.has(cls);
+          if (next) this.classList.classes.add(cls);
+          else this.classList.classes.delete(cls);
+          return next;
+        },
+        add: (cls: string): void => {
+          this.classList.classes.add(cls);
+        },
+        remove: (cls: string): void => {
+          this.classList.classes.delete(cls);
+        },
+      };
+
+      constructor(tagName: string) {
+        this.tagName = tagName;
+      }
+      get innerHTML(): string {
+        return this.html;
+      }
+      set innerHTML(val: string) {
+        this.html = val;
+        this.retryBtn = val.includes('data-palette-retry') ? new MockEl('button') : null;
+      }
+      setAttribute(k: string, v: string): void {
+        this.attrs.set(k, v);
+      }
+      getAttribute(k: string): string | null {
+        return this.attrs.get(k) ?? null;
+      }
+      hasAttribute(k: string): boolean {
+        return this.attrs.has(k);
+      }
+      removeAttribute(k: string): void {
+        this.attrs.delete(k);
+      }
+      addEventListener(type: string, fn: Listener): void {
+        const arr = this.listeners.get(type) ?? [];
+        arr.push(fn);
+        this.listeners.set(type, arr);
+      }
+      dispatch(type: string, ev: unknown = {}): void {
+        for (const fn of this.listeners.get(type) ?? []) {
+          fn(ev);
+        }
+      }
+      showModal(): void {
+        this.open = true;
+      }
+      close(): void {
+        this.open = false;
+      }
+      focus(): void {}
+      select(): void {}
+      scrollIntoView(): void {}
+      querySelector(sel: string): MockEl | null {
+        if (sel === '[data-palette-retry]') {
+          return this.retryBtn;
+        }
+        return null;
+      }
+      querySelectorAll(_sel: string): MockEl[] {
+        return [];
+      }
+    }
+
+    async function runPaletteScenario(recoverMode: 'retry-button' | 'reopen-palette'): Promise<void> {
+      const rootEl = new MockEl('html');
+      rootEl.setAttribute('data-lang', 'en');
+      const openBtn = new MockEl('button');
+      openBtn.setAttribute('data-open-palette', '');
+      const dialogEl = new MockEl('dialog');
+      const inputEl = new MockEl('input');
+      const resultsEl = new MockEl('div');
+      const metaEl = new MockEl('div');
+
+      let indexFetchCalls = 0;
+      const g = globalThis as Record<string, unknown>;
+      const prevWindow = g['window'];
+      const prevDocument = g['document'];
+
+      try {
+        g['document'] = {
+          readyState: 'complete',
+          title: '',
+          documentElement: rootEl,
+          activeElement: null,
+          addEventListener: () => {},
+          querySelector: (sel: string): MockEl | null => {
+            if (sel === '#command-palette') return dialogEl;
+            if (sel === '#palette-input') return inputEl;
+            if (sel === '#palette-results') return resultsEl;
+            if (sel === '#palette-meta') return metaEl;
+            return null;
+          },
+          querySelectorAll: (sel: string): MockEl[] => {
+            if (sel === '[data-open-palette]') return [openBtn];
+            return [];
+          },
+        };
+        g['window'] = {
+          localStorage: {
+            getItem: () => null,
+            setItem: () => {},
+          },
+          setTimeout: (fn: () => void) => {
+            fn();
+            return 0;
+          },
+          clearTimeout: () => {},
+          addEventListener: () => {},
+          fetch: async (url: string) => {
+            if (url === 'assets/series-index.json') {
+              indexFetchCalls += 1;
+              if (indexFetchCalls === 1) {
+                return { ok: false, json: async () => ({}) };
+              }
+              return { ok: true, json: async () => committedPayload };
+            }
+            return { ok: false, json: async () => ({}) };
+          },
+        };
+
+        initSeriesPortal();
+
+        // 1st open -> fetch returns 500 -> renders retryable error state (not stuck on Loading)
+        openBtn.dispatch('click');
+        await new Promise<void>((resolve) => {
+          void Promise.resolve().then(() => Promise.resolve().then(resolve));
+        });
+        assert.equal(indexFetchCalls, 1);
+        assert.match(resultsEl.innerHTML, /palette-error/);
+        assert.match(resultsEl.innerHTML, /data-palette-retry/);
+        assert.doesNotMatch(resultsEl.innerHTML, /Loading cross-series search index/);
+
+        // Recover either via Retry button click or reopening palette
+        if (recoverMode === 'retry-button') {
+          const retryBtn = resultsEl.querySelector('[data-palette-retry]');
+          assert.ok(retryBtn, 'Expected Retry button in error state');
+          retryBtn.dispatch('click');
+        } else {
+          dialogEl.close();
+          openBtn.dispatch('click');
+        }
+
+        await new Promise<void>((resolve) => {
+          void Promise.resolve().then(() => Promise.resolve().then(resolve));
+        });
+        assert.equal(indexFetchCalls, 2, `Expected 2nd fetch on ${recoverMode}`);
+        assert.match(resultsEl.innerHTML, /class="palette-item/);
+        assert.doesNotMatch(resultsEl.innerHTML, /palette-error/);
+      } finally {
+        g['window'] = prevWindow;
+        g['document'] = prevDocument;
+      }
+    }
+
+    await runPaletteScenario('retry-button');
+    await runPaletteScenario('reopen-palette');
   });
 });

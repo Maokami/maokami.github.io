@@ -24,7 +24,13 @@ const STORAGE_TRACK_KEY = 'ocw-series:track';
 type PdfLangFilter = 'all' | 'ko' | 'en';
 type PdfVolumeFilter = 'all' | 'full' | 'part';
 
-interface PortalState {
+export interface IndexLoaderState {
+  indexPayload: SeriesIndexPayload | null;
+  indexLoading: Promise<SeriesIndexPayload | null> | null;
+  indexError: boolean;
+}
+
+interface PortalState extends IndexLoaderState {
   theme: ThemeMode;
   lang: PortalLang;
   track: TrackId;
@@ -34,8 +40,51 @@ interface PortalState {
   searchQuery: string;
   searchCategory: SearchCategory;
   activeResultIndex: number;
-  indexPayload: SeriesIndexPayload | null;
-  indexLoading: Promise<SeriesIndexPayload | null> | null;
+}
+
+export type FetchLike = (
+  input: string,
+  init?: RequestInit,
+) => Promise<{ ok: boolean; json(): Promise<unknown> }>;
+
+export function loadSeriesIndex(
+  state: IndexLoaderState,
+  fetchFn: FetchLike,
+): Promise<SeriesIndexPayload | null> {
+  if (state.indexPayload) {
+    state.indexError = false;
+    return Promise.resolve(state.indexPayload);
+  }
+  if (state.indexLoading) {
+    return state.indexLoading;
+  }
+  state.indexError = false;
+  const pending = (async (): Promise<SeriesIndexPayload | null> => {
+    try {
+      const res = await fetchFn('assets/series-index.json', {
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) {
+        state.indexError = true;
+        return null;
+      }
+      const data = (await res.json()) as SeriesIndexPayload;
+      if (!data || !Array.isArray(data.entries)) {
+        state.indexError = true;
+        return null;
+      }
+      state.indexPayload = data;
+      state.indexError = false;
+      return data;
+    } catch {
+      state.indexError = true;
+      return null;
+    } finally {
+      state.indexLoading = null;
+    }
+  })();
+  state.indexLoading = pending;
+  return pending;
 }
 
 const BOOK_MAP = new Map<BookId, SeriesBookMeta>(
@@ -110,6 +159,7 @@ export function initSeriesPortal(): void {
     activeResultIndex: 0,
     indexPayload: null,
     indexLoading: null,
+    indexError: false,
   };
 
   /* -------------------- 1. 3-Mode Editorial Theme -------------------- */
@@ -553,26 +603,15 @@ export function initSeriesPortal(): void {
   const paletteMeta = document.querySelector<HTMLElement>('#palette-meta');
 
   function ensureIndexLoaded(): Promise<SeriesIndexPayload | null> {
-    if (state.indexPayload) {
-      return Promise.resolve(state.indexPayload);
-    }
-    if (state.indexLoading) {
-      return state.indexLoading;
-    }
-    state.indexLoading = (async (): Promise<SeriesIndexPayload | null> => {
-      try {
-        const res = await window.fetch('assets/series-index.json', {
-          headers: { Accept: 'application/json' },
-        });
-        if (!res.ok) return null;
-        const data = (await res.json()) as SeriesIndexPayload;
-        state.indexPayload = data;
-        return data;
-      } catch {
-        return null;
-      }
-    })();
-    return state.indexLoading;
+    return loadSeriesIndex(state, (input, init) => window.fetch(input, init));
+  }
+
+  function triggerIndexLoad(): void {
+    const loading = ensureIndexLoaded();
+    renderPaletteResults();
+    void loading.then(() => {
+      renderPaletteResults();
+    });
   }
 
   let currentMatchedEntries: SeriesIndexEntry[] = [];
@@ -598,6 +637,35 @@ export function initSeriesPortal(): void {
     if (!paletteResults) return;
     const payload = state.indexPayload;
     if (!payload) {
+      currentMatchedEntries = [];
+      if (state.indexError) {
+        if (paletteMeta) {
+          paletteMeta.textContent =
+            state.lang === 'ko'
+              ? '검색 색인을 불러오지 못했습니다.'
+              : 'Failed to load the cross-series search index.';
+        }
+        const errMsg =
+          state.lang === 'ko'
+            ? '통합 검색 색인을 불러오지 못했습니다. 네트워크 연결을 확인한 뒤 다시 시도해 주세요.'
+            : 'Could not load the cross-series search index. Check your connection and try again.';
+        const retryLabel = state.lang === 'ko' ? '다시 시도' : 'Retry';
+        paletteResults.innerHTML = `<div class="palette-empty palette-error" role="alert"><p>${escapeHtml(
+          errMsg,
+        )}</p><button type="button" class="palette-retry-btn" data-palette-retry>${escapeHtml(
+          retryLabel,
+        )}</button></div>`;
+        paletteResults
+          .querySelector<HTMLButtonElement>('[data-palette-retry]')
+          ?.addEventListener('click', () => {
+            triggerIndexLoad();
+            paletteInput?.focus();
+          });
+        return;
+      }
+      if (paletteMeta) {
+        paletteMeta.textContent = '';
+      }
       paletteResults.innerHTML = `<div class="palette-empty">${
         state.lang === 'ko'
           ? '통합 검색 색인을 불러오는 중입니다…'
@@ -712,10 +780,7 @@ export function initSeriesPortal(): void {
         dialog.setAttribute('open', '');
       }
     }
-    renderPaletteResults();
-    void ensureIndexLoaded().then(() => {
-      renderPaletteResults();
-    });
+    triggerIndexLoad();
     window.setTimeout(() => {
       paletteInput?.focus();
       paletteInput?.select();
@@ -773,6 +838,10 @@ export function initSeriesPortal(): void {
   paletteInput?.addEventListener('input', () => {
     state.searchQuery = paletteInput.value;
     state.activeResultIndex = 0;
+    if (!state.indexPayload && !state.indexLoading) {
+      triggerIndexLoad();
+      return;
+    }
     renderPaletteResults();
   });
 

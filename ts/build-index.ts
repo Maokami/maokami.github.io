@@ -78,9 +78,19 @@ function parseHtmlH1(filePath: string): string | null {
 }
 
 function readRepoCommit(repoDir: string, _repo: RepoSlug): string {
-  return execFileSync('git', ['-C', repoDir, 'rev-parse', 'HEAD'], { encoding: 'utf-8' })
-    .trim()
-    .toLowerCase();
+  for (const ref of ['origin/main', 'HEAD']) {
+    try {
+      return execFileSync('git', ['-C', repoDir, 'rev-parse', ref], {
+        encoding: 'utf-8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      })
+        .trim()
+        .toLowerCase();
+    } catch {
+      // Fall through to next ref candidate
+    }
+  }
+  throw new Error(`Unable to resolve git commit in ${repoDir}`);
 }
 
 function countLeanFilesRecursive(dir: string): number {

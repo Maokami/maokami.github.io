@@ -1224,6 +1224,42 @@
   var STORAGE_THEME_KEY = "ocw-series:theme";
   var STORAGE_LANG_KEY = "ocw-series:lang";
   var STORAGE_TRACK_KEY = "ocw-series:track";
+  function loadSeriesIndex(state, fetchFn) {
+    if (state.indexPayload) {
+      state.indexError = false;
+      return Promise.resolve(state.indexPayload);
+    }
+    if (state.indexLoading) {
+      return state.indexLoading;
+    }
+    state.indexError = false;
+    const pending = (async () => {
+      try {
+        const res = await fetchFn("assets/series-index.json", {
+          headers: { Accept: "application/json" }
+        });
+        if (!res.ok) {
+          state.indexError = true;
+          return null;
+        }
+        const data = await res.json();
+        if (!data || !Array.isArray(data.entries)) {
+          state.indexError = true;
+          return null;
+        }
+        state.indexPayload = data;
+        state.indexError = false;
+        return data;
+      } catch {
+        state.indexError = true;
+        return null;
+      } finally {
+        state.indexLoading = null;
+      }
+    })();
+    state.indexLoading = pending;
+    return pending;
+  }
   var BOOK_MAP = new Map(
     SERIES_BOOKS.map((book) => [book.id, book])
   );
@@ -1281,7 +1317,8 @@
       searchCategory: "all",
       activeResultIndex: 0,
       indexPayload: null,
-      indexLoading: null
+      indexLoading: null,
+      indexError: false
     };
     function applyTheme(mode, persist) {
       state.theme = mode;
@@ -1657,26 +1694,14 @@
     const paletteResults = document.querySelector("#palette-results");
     const paletteMeta = document.querySelector("#palette-meta");
     function ensureIndexLoaded() {
-      if (state.indexPayload) {
-        return Promise.resolve(state.indexPayload);
-      }
-      if (state.indexLoading) {
-        return state.indexLoading;
-      }
-      state.indexLoading = (async () => {
-        try {
-          const res = await window.fetch("assets/series-index.json", {
-            headers: { Accept: "application/json" }
-          });
-          if (!res.ok) return null;
-          const data = await res.json();
-          state.indexPayload = data;
-          return data;
-        } catch {
-          return null;
-        }
-      })();
-      return state.indexLoading;
+      return loadSeriesIndex(state, (input, init) => window.fetch(input, init));
+    }
+    function triggerIndexLoad() {
+      const loading = ensureIndexLoaded();
+      renderPaletteResults();
+      void loading.then(() => {
+        renderPaletteResults();
+      });
     }
     let currentMatchedEntries = [];
     function resolveEntryUrl(entry) {
@@ -1698,6 +1723,27 @@
       if (!paletteResults) return;
       const payload = state.indexPayload;
       if (!payload) {
+        currentMatchedEntries = [];
+        if (state.indexError) {
+          if (paletteMeta) {
+            paletteMeta.textContent = state.lang === "ko" ? "검색 색인을 불러오지 못했습니다." : "Failed to load the cross-series search index.";
+          }
+          const errMsg = state.lang === "ko" ? "통합 검색 색인을 불러오지 못했습니다. 네트워크 연결을 확인한 뒤 다시 시도해 주세요." : "Could not load the cross-series search index. Check your connection and try again.";
+          const retryLabel = state.lang === "ko" ? "다시 시도" : "Retry";
+          paletteResults.innerHTML = `<div class="palette-empty palette-error" role="alert"><p>${escapeHtml(
+            errMsg
+          )}</p><button type="button" class="palette-retry-btn" data-palette-retry>${escapeHtml(
+            retryLabel
+          )}</button></div>`;
+          paletteResults.querySelector("[data-palette-retry]")?.addEventListener("click", () => {
+            triggerIndexLoad();
+            paletteInput?.focus();
+          });
+          return;
+        }
+        if (paletteMeta) {
+          paletteMeta.textContent = "";
+        }
         paletteResults.innerHTML = `<div class="palette-empty">${state.lang === "ko" ? "통합 검색 색인을 불러오는 중입니다…" : "Loading cross-series search index…"}</div>`;
         return;
       }
@@ -1778,10 +1824,7 @@
           dialog.setAttribute("open", "");
         }
       }
-      renderPaletteResults();
-      void ensureIndexLoaded().then(() => {
-        renderPaletteResults();
-      });
+      triggerIndexLoad();
       window.setTimeout(() => {
         paletteInput?.focus();
         paletteInput?.select();
@@ -1832,6 +1875,10 @@
     paletteInput?.addEventListener("input", () => {
       state.searchQuery = paletteInput.value;
       state.activeResultIndex = 0;
+      if (!state.indexPayload && !state.indexLoading) {
+        triggerIndexLoad();
+        return;
+      }
       renderPaletteResults();
     });
     paletteInput?.addEventListener("keydown", (ev) => {

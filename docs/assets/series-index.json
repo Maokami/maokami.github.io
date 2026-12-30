@@ -14,22 +14,22 @@
     "programming-languages": {
       "repo": "programming-languages",
       "releaseJsonUrl": "https://maokami.github.io/programming-languages/release.json",
-      "sourceCommit": "59b70ec850009e6e5e1c7a2f4a1534964045a8c5"
+      "sourceCommit": "903d2a08bf3dc48df70e1e4d00d5bab88a929f9b"
     },
     "pl-deep-book": {
       "repo": "pl-deep-book",
       "releaseJsonUrl": "https://maokami.github.io/pl-deep-book/release.json",
-      "sourceCommit": "c0b35a427b3ba926af155abf65c81dea0a724360"
+      "sourceCommit": "52ccdd65d1aca7d3b989a091bba8d7efd3617c14"
     },
     "ctic-lean": {
       "repo": "ctic-lean",
       "releaseJsonUrl": "https://maokami.github.io/ctic-lean/release.json",
-      "sourceCommit": "f435bb80455f1ec201c57269a9c7cdc87e21a4ea"
+      "sourceCommit": "15a14c514283851e6e1680797c0a7b87bc9d3d90"
     },
     "lean4-dependent-types": {
       "repo": "lean4-dependent-types",
       "releaseJsonUrl": "https://maokami.github.io/lean4-dependent-types/release.json",
-      "sourceCommit": "4c7c0bdd7eb29d22c92e5001dc3fce5844fe879f"
+      "sourceCommit": "7cbcf46c5050041ba08199755e888d1e1b23cbc7"
     },
     "lean4-compiler-verification": {
       "repo": "lean4-compiler-verification",
@@ -39,7 +39,7 @@
     "vliw-compiler-book": {
       "repo": "vliw-compiler-book",
       "releaseJsonUrl": "https://maokami.github.io/vliw-compiler-book/release.json",
-      "sourceCommit": "15d71e3c879140e66c5369114b915991f45dce01"
+      "sourceCommit": "84f8184725b76232f6a0b2bf8dd6a3017dff74d9"
     }
   },
   "entries": [
