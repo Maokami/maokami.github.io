@@ -1,0 +1,41 @@
+name: Verify Series Portal
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: portal-verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, Build Drift & Portal Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+
+      - name: Install strict TypeScript and esbuild CLI
+        run: npm install -g typescript@5.8.3 esbuild@0.28.2
+
+      - name: Strict TypeScript typecheck
+        run: tsc --noEmit
+
+      - name: Verify zero build drift on docs/index.html and docs/assets/portal.js
+        run: node --experimental-strip-types ts/build.ts --check
+
+      - name: Run portal integrity, redirect preservation, PDF & license tests
+        run: node --experimental-strip-types --test tests/portal.test.ts
